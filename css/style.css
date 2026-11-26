@@ -155,3 +155,44 @@
 .session-set-details .remove-session-set{grid-column:auto!important;justify-self:auto}
 @media(max-width:680px){.plate-meal-head .meal-actions{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.plate-meal-head .meal-actions .btn{height:100%;min-height:38px;padding:6px 3px;font-size:10px;overflow-wrap:anywhere}.session-set-details{grid-template-columns:1fr 1fr;gap:7px}.session-set-details .set-done{grid-column:auto!important;padding-bottom:0;min-height:34px}.session-set-details .remove-session-set{grid-column:auto!important;justify-self:end;min-height:34px}}
 
+
+
+/* Treino iniciado: cartão recolhível e registro simples das séries */
+.active-workout-panel{margin-bottom:18px}
+.active-workout-panel>.section-head{margin-top:0}
+.active-workout-card{padding:0;overflow:hidden}
+.active-workout-main{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.active-workout-main .row-main{flex:1;min-width:0}
+.active-workout-main .row-main strong{font-size:16px}
+.active-workout-main .row-main small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.active-workout-chevron,.active-exercise-chevron{flex:0 0 auto;color:var(--accent);font-size:21px;font-weight:800}
+.active-workout-main:focus-visible,.active-exercise-item:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.active-workout-details{margin:12px 0 0;padding:0 1px}
+.active-workout-details>.section-head{margin:0 0 9px}
+.active-workout-details>.section-head h3{margin:0;font-size:16px}
+.active-workout-exercises{gap:7px}
+.active-exercise-item{width:100%;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.active-exercise-item .row-main{flex:1;min-width:0}
+.active-exercise-item .row-main small{display:block;overflow-wrap:anywhere}
+.active-exercise-results{display:grid;gap:5px;max-height:55vh;overflow:auto;margin-top:8px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.active-exercise-option{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:var(--panel2);color:var(--text);text-align:left}
+.active-exercise-option:hover,.active-exercise-option:focus-visible{outline:1px solid var(--accent)}
+.active-exercise-option small{color:var(--muted);flex:0 0 auto}
+.active-set-fields{margin-top:4px}
+.active-workout-notes textarea{width:100%;min-height:54px}
+@media(max-width:680px){.active-workout-main{padding:11px}.active-workout-main .row-main strong{font-size:15px}.active-workout-card>.swipe-actions{width:152px}.active-workout-card.swipe-open>.active-workout-main{transform:translateX(-152px)}.active-workout-card .swipe-actions .btn{font-size:11px;padding-inline:3px}.active-exercise-item{padding:10px}.active-exercise-item .row-main small{font-size:11px;line-height:1.35}}
+
+/* Resumo compacto e ações por gesto nos exercícios do treino iniciado */
+.active-exercise-swipe>.swipe-actions{display:none}
+.active-exercise-item .row-main small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-variant-numeric:tabular-nums}
+.active-set-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.active-set-label-row label{margin:0}
+@media(max-width:680px){
+ .active-exercise-swipe{position:relative;overflow:hidden;padding:0!important;touch-action:pan-y}
+ .active-exercise-swipe>.training-swipe-content{display:flex;align-items:center;flex:0 0 100%;width:100%;min-width:100%;position:relative;z-index:1;padding:10px;background:var(--panel);transition:transform .2s ease;will-change:transform}
+ .active-exercise-swipe>.swipe-actions{position:absolute;inset:0 0 0 auto;width:180px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px;background:var(--panel2)}
+ .active-exercise-swipe .swipe-actions .btn{flex:1 1 0;min-width:0;min-height:38px;padding:4px 5px;font-size:11px;white-space:normal;line-height:1.15}
+ .active-exercise-swipe.swipe-open>.training-swipe-content{transform:translateX(-180px)}
+ .active-exercise-item{padding:9px}
+ .active-exercise-item .row-main small{font-size:11px;line-height:1.3}
+}
