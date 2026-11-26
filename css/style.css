@@ -126,3 +126,7 @@
 
 /* Modal compacto para registro de cardio */
 .cardio-log-modal{width:min(480px,100%)}@media(max-width:600px){.cardio-log-modal{padding:16px;max-height:88vh}}
+
+/* Alterações exclusivas para a tela de Treinos no celular */
+.training-progress-mobile{display:none}.progression-back{margin:0 0 14px}
+@media(max-width:680px){.plan-load-field,.plan-rest-field{display:none}.training-progress-inline{display:none}.training-progress-mobile{display:block;margin-top:18px}.training-progress-mobile .btn{width:100%}}
