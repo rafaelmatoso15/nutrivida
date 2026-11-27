@@ -196,3 +196,18 @@
  .active-exercise-item{padding:9px}
  .active-exercise-item .row-main small{font-size:11px;line-height:1.3}
 }
+
+/* Ajustes solicitados para os exercícios do treino iniciado */
+.active-workout-exercises .active-exercise-swipe{padding:0;border:0;border-radius:0;background:transparent}
+.training-swipe-card[data-swipe-count="3"]>.swipe-actions{width:246px}
+.training-swipe-card[data-swipe-count="3"].swipe-open>.training-swipe-content{transform:translateX(-246px)}
+@media(max-width:680px){
+ .active-exercise-swipe>.training-swipe-content{border:0;border-radius:0;background:var(--panel)}
+ .active-exercise-swipe>.swipe-actions{width:246px}
+ .active-exercise-swipe .swipe-actions .btn{font-size:10px;padding:4px 3px}
+ .active-exercise-swipe.swipe-open>.training-swipe-content{transform:translateX(-246px)}
+}
+
+/* Listas de seleção: permitir que os resultados ultrapassem os limites do modal. */
+.modal-backdrop:has(.modal [role="combobox"]){overflow-y:auto}
+.modal:has([role="combobox"]){overflow:visible}
