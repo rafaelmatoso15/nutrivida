@@ -327,3 +327,6 @@ body.food-flow-open{overflow:hidden}
 /* Listas de seleção: permitir que os resultados ultrapassem os limites do modal. */
 .modal-backdrop:has(.modal [role="combobox"]){overflow-y:auto}
 .modal:has([role="combobox"]){overflow:visible}
+
+/* Link e resumo nutricional completo do dia */
+.nutrition-complete-link{display:inline-flex;align-items:center;padding:0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.nutrition-complete-link:hover,.nutrition-complete-link:focus-visible{color:var(--accent2);outline:none}.home-goal-desktop+.nutrition-complete-link{margin-top:10px}.daily-nutrition-modal{width:min(420px,100%);max-height:82vh;padding:16px}.daily-nutrition-modal h2{font-size:18px;margin:0 0 6px}.daily-nutrition-list{max-height:58vh;overflow:auto}.daily-nutrition-row{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}.daily-nutrition-row span{color:var(--muted)}.daily-nutrition-row b{text-align:right;white-space:nowrap}.daily-nutrition-modal .form-actions{margin-top:10px}
