@@ -20,7 +20,7 @@
   function hide(){results.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');active=-1}
   function show(){
    const query=normalize(search.value),matches=items.filter(item=>!query||normalize(item.name).includes(query)).slice(0,50);
-   results.innerHTML=matches.map((item,index)=>`<button type="button" class="session-exercise-option" role="option" data-exercise-id="${esc(item.id)}" id="${prefix}-option-${index}"><span>${esc(item.name)}</span><small>${esc(item.group||'')}</small></button>`).join('');
+   results.innerHTML=matches.map((item,index)=>`<div class="exercise-picker-result">${window.NVExerciseMedia?.thumbMarkup(item,42)||''}<button type="button" class="session-exercise-option" role="option" data-exercise-id="${esc(item.id)}" id="${prefix}-option-${index}"><span>${esc(item.name)}</span><small>${esc(item.group||'')}</small></button></div>`).join('');
    results.hidden=!matches.length;search.setAttribute('aria-expanded',String(matches.length>0));active=-1;
   }
   function choose(option){

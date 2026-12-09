@@ -330,3 +330,24 @@ body.food-flow-open{overflow:hidden}
 
 /* Link e resumo nutricional completo do dia */
 .nutrition-complete-link{display:inline-flex;align-items:center;padding:0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.nutrition-complete-link:hover,.nutrition-complete-link:focus-visible{color:var(--accent2);outline:none}.home-goal-desktop+.nutrition-complete-link{margin-top:10px}.daily-nutrition-modal{width:min(420px,100%);max-height:82vh;padding:16px}.daily-nutrition-modal h2{font-size:18px;margin:0 0 6px}.daily-nutrition-list{max-height:58vh;overflow:auto}.daily-nutrition-row{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}.daily-nutrition-row span{color:var(--muted)}.daily-nutrition-row b{text-align:right;white-space:nowrap}.daily-nutrition-modal .form-actions{margin-top:10px}
+
+
+/* Ícone ▶ para abrir a demonstração somente quando solicitado */
+.exercise-gif-trigger{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--accent);font-size:14px;line-height:1;cursor:pointer}
+.exercise-gif-trigger:hover,.exercise-gif-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;background:var(--panel2)}
+.exercise-gif-trigger span{display:block;transform:translateX(1px)}
+.exercise-library-row{gap:10px!important}
+.exercise-library-name{display:grid;flex:1;min-width:0;gap:3px;padding:5px 0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.exercise-library-name strong{overflow-wrap:anywhere}.exercise-library-name small{color:var(--muted)}.exercise-library-name:disabled{cursor:default}
+.exercise-picker-result{display:flex;align-items:center;gap:7px;padding:3px;border-radius:9px;background:var(--panel)}
+.plan-exercise-results,.session-exercise-results{padding:5px}
+.exercise-picker-result>.plan-exercise-option,.exercise-picker-result>.session-exercise-option{flex:1;min-width:0;border-radius:7px}
+.exercise-picker-result .plan-exercise-option span,.exercise-picker-result .session-exercise-option span{min-width:0;overflow-wrap:anywhere}
+.exercise-selected-media{margin-top:3px;display:flex;align-items:center;min-height:28px}
+.exercise-edit-preview{display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:0;border:0;border-radius:0;background:transparent}
+.exercise-gif-viewer{display:grid;gap:10px}.exercise-gif-viewer-frame{position:relative;display:grid;place-items:center;width:min(390px,78vw);height:min(390px,78vw);max-width:100%;margin:auto;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}.exercise-gif-viewer-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.exercise-gif-viewer-status{position:absolute;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--muted);font-size:13px;text-align:center}.exercise-gif-viewer-status.error{color:var(--danger)}
+.exercise-gif-viewer>.source-note{margin:0}.exercise-gif-viewer .form-actions{margin-top:0}
+.training-card-exercises{display:grid;gap:5px;margin-top:9px}.training-card-exercise{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 0;border-top:1px solid var(--line)}.training-card-exercise>.exercise-gif-trigger{flex-basis:28px}.training-card-exercise>span{display:grid;min-width:0;gap:2px;color:var(--text);font-size:13px;overflow-wrap:anywhere}.training-card-exercise>span>strong{font-size:13px}.training-card-exercise>span>small{color:var(--muted);font-size:11px}.training-plan-card-content .row-main{width:100%}
+.active-exercise-content{display:flex;align-items:center;gap:8px;padding:9px!important}.active-exercise-content>.exercise-gif-trigger{flex:0 0 28px}.active-exercise-content>.active-exercise-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;padding:3px;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.active-exercise-item .row-main{flex:1;min-width:0}
+@media(max-width:680px){.active-exercise-content{padding:8px!important}.exercise-gif-viewer-frame{width:min(82vw,360px);height:min(82vw,360px)}}

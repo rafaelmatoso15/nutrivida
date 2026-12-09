@@ -73,6 +73,8 @@ A planilha recebida em 09/12/2026 fornece 479 exercícios em 11 grupos musculare
 
 Na primeira entrada em cada conta após publicar esta versão, o app substitui a coleção de exercícios pelo catálogo da planilha. Fichas e históricos de treino permanecem; referências de exercícios com nome correspondente são atualizadas para os novos IDs. Cada GIF precisa continuar compartilhado publicamente para que o navegador consiga mostrá-lo.
 
+As imagens ao lado dos exercícios são miniaturas estáticas: o app solicita a versão reduzida do Google e desenha o primeiro quadro em uma área fixa, guardando quadros em memória enquanto a tela está aberta. Ao tocar na miniatura ou no nome do exercício, o app abre uma janela quadrada e carrega a URL completa do GIF animado. O mesmo comportamento aparece na biblioteca, nos seletores das fichas e nas telas/cartões de treino.
+
 ## Funcionalidades preservadas
 
 O app mantém as abas Início, Diário, Alimentos, Treinos, Histórico, Relatórios, Perfil e Config. Inclui registro alimentar e de água, receitas, perfil e metas, fichas e séries de treino, cardio, histórico e exportação de backup/CSV.
