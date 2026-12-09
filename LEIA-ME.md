@@ -67,6 +67,12 @@ Em **Config.**, é possível exportar um backup JSON. A importação substitui o
 - Ao adicionar um consumo no Diário, a janela é maior e inclui as abas “Recentes” (até 20 alimentos e receitas usados recentemente) e “Favoritos”, além da busca no topo.
 - A Meta de hoje mostra a meta calórica uma única vez, em negrito.
 
+## Catálogo de exercícios e GIFs do Google Drive
+
+A planilha recebida em 09/12/2026 fornece 479 exercícios em 11 grupos musculares. Os GIFs são carregados de URLs públicas do Google Drive, sem armazenar os arquivos no Firestore.
+
+Na primeira entrada em cada conta após publicar esta versão, o app substitui a coleção de exercícios pelo catálogo da planilha. Fichas e históricos de treino permanecem; referências de exercícios com nome correspondente são atualizadas para os novos IDs. Cada GIF precisa continuar compartilhado publicamente para que o navegador consiga mostrá-lo.
+
 ## Funcionalidades preservadas
 
 O app mantém as abas Início, Diário, Alimentos, Treinos, Histórico, Relatórios, Perfil e Config. Inclui registro alimentar e de água, receitas, perfil e metas, fichas e séries de treino, cardio, histórico e exportação de backup/CSV.
