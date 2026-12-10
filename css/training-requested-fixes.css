@@ -1,0 +1,20 @@
+/* Formulário de ficha em tela inteira, sem alterar os demais modais. */
+#modal-root .modal-backdrop:has(#plan-form){position:fixed;inset:0;display:grid;place-items:stretch;width:100vw;height:100vh;height:100dvh;max-height:none;padding:0;overflow:auto}
+#modal-root .modal:has(#plan-form){width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:clamp(16px,3vw,30px);border:0;border-radius:0;overflow-x:hidden;overflow-y:auto}
+#modal-root #plan-form{width:100%;max-width:1200px;margin:0 auto}
+
+/* A lista de exercícios da ficha fica recolhida até abrir o dropdown. */
+.training-plan-exercise-dropdown{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+.training-plan-exercise-dropdown>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:8px 11px;cursor:pointer;list-style:none}
+.training-plan-exercise-dropdown>summary::-webkit-details-marker{display:none}
+.training-plan-dropdown-label{display:grid;min-width:0;gap:2px}
+.training-plan-dropdown-label>strong{font-size:14px;overflow-wrap:anywhere}
+.training-plan-dropdown-label>small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.training-plan-dropdown-arrow{flex:none;color:var(--accent);font-size:19px;transition:transform .15s ease}
+.training-plan-exercise-dropdown[open] .training-plan-dropdown-arrow{transform:rotate(180deg)}
+.training-plan-exercise-dropdown>.training-card-exercises{margin:0;padding:0 11px 8px}
+.training-plan-exercise-dropdown>.training-card-exercises>.training-card-exercise:first-child{border-top:1px solid var(--line)}
+
+/* Oculta somente o aviso de carregamento; mensagens de erro continuam visíveis. */
+.exercise-gif-viewer-status:not(.error){display:none!important}
+@media(max-width:680px){#modal-root .modal:has(#plan-form){padding:14px}.training-plan-exercise-dropdown>summary{padding:8px}}
