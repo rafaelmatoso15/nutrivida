@@ -1,0 +1,79 @@
+/* Ações de formulário padronizadas: centralizadas e fixas durante a rolagem. */
+#modal-root .modal-backdrop:last-child .modal .form-actions{
+  position:fixed;
+  z-index:39;
+  left:50%;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:0;
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  margin:0;
+  padding:4px;
+  overflow-x:auto;
+  border:1px solid #303234;
+  border-radius:999px;
+  background:#202123;
+  box-shadow:0 8px 24px #0006;
+}
+#modal-root .modal-backdrop:last-child .modal:has(.form-actions){
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn{
+  flex:0 0 auto;
+  min-height:36px;
+  padding:7px 15px;
+  border:0;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn.secondary{
+  background:transparent;
+  color:#fff;
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn.secondary:hover,
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn.secondary:focus-visible{
+  background:#343638;
+  outline:none;
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn:not(.secondary):not(.danger){
+  background:var(--accent);
+  color:#102017;
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn:not(.secondary):not(.danger):hover,
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn:not(.secondary):not(.danger):focus-visible{
+  background:var(--accent2);
+  outline:none;
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn.danger{
+  background:color-mix(in srgb,var(--danger) 22%,#202123);
+  color:var(--danger);
+}
+#modal-root .modal-backdrop:last-child .modal .form-actions>.btn:disabled{opacity:.42;cursor:not-allowed}
+
+/* Oculta a representação visual das barras sem desativar a rolagem. */
+html,body,*{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+
+/* Em diálogos compactos, ancora as ações no próprio modal, não no viewport. */
+#modal-root .modal-backdrop:last-child .modal.nv-modal-compact-actions{
+  position:relative;
+  transform:translateZ(0);
+}
+#modal-root .modal-backdrop:last-child .modal.nv-modal-compact-actions .form-actions{
+  left:50%;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+}
