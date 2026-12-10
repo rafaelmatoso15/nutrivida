@@ -1,0 +1,14 @@
+/* Correções pontuais da interface de treinos. */
+#modal-root .plan-form-fullscreen-backdrop{padding:0!important;align-items:stretch!important;justify-content:stretch!important}
+#modal-root .plan-form-fullscreen{box-sizing:border-box!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;overflow:auto!important;padding:clamp(16px,3vw,30px)!important}
+#modal-root .plan-form-fullscreen .form-actions{position:sticky;bottom:calc(-1 * clamp(16px,3vw,30px));z-index:5;margin:14px calc(-1 * clamp(16px,3vw,30px)) calc(-1 * clamp(16px,3vw,30px));padding:14px clamp(16px,3vw,30px);background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+#modal-root #choose-workout-form .form-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#modal-root #choose-workout-form .form-actions button{flex:0 0 auto;white-space:nowrap}
+.plan-exercise-toggle{display:inline-block;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer}
+.plan-exercise-toggle::after{content:'  ⌄';display:inline-block;color:var(--muted);font-size:.85em;transition:transform .15s ease}
+.plan-exercise-toggle[aria-expanded="true"]::after{transform:rotate(180deg)}
+.plan-exercise-dropdown{display:grid;gap:7px;margin-top:9px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.plan-exercise-dropdown[hidden]{display:none}
+.plan-exercise-dropdown-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--text);font-size:13px}
+.plan-exercise-dropdown-item small,.plan-exercise-dropdown-note{color:var(--muted);font-size:12px}
+@media(max-width:680px){#modal-root .plan-form-fullscreen{padding:14px!important}#modal-root .plan-form-fullscreen .form-actions{bottom:-14px;margin:12px -14px -14px;padding:12px 14px}.plan-exercise-dropdown-item{align-items:flex-start;flex-direction:column;gap:2px}}
