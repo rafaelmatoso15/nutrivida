@@ -61,13 +61,12 @@
    const [session,exercises]=await Promise.all([activeSession(),NVDB.all('exercises')]);
    if(!session)return;
    if(!exercises.length){NV.toast('Cadastre exercícios na biblioteca antes de adicioná-los ao treino avulso.');return}
-   showModal('Adicionar exercício ao treino avulso',`<form id="active-fix-add-form"><div class="field-grid">${pickerMarkup('active-fix-add-exercise','Exercício')}<div class="field"><label for="active-fix-add-sets">Séries planejadas</label><input id="active-fix-add-sets" name="sets" type="number" min="1" step="1" inputmode="numeric" value="3" required></div></div><div class="form-actions"><button type="button" class="btn secondary" data-fix-close>Cancelar</button><button type="submit" class="btn">Adicionar</button></div></form>`);
+   showModal('Adicionar exercício',`<form id="active-fix-add-form"><div class="field-grid">${pickerMarkup('active-fix-add-exercise','Exercício')}</div><div class="form-actions"><button type="button" class="btn secondary" data-fix-close>Cancelar</button><button type="submit" class="btn">Adicionar</button></div></form>`,'active-add-exercise-modal');
    bindPicker('active-fix-add-exercise',exercises);
    modalRoot.querySelector('[data-fix-close]').onclick=closeModal;
    $('#active-fix-add-form').onsubmit=async event=>{
-    event.preventDefault();const form=event.currentTarget,values=new FormData(form),exercise=exercises.find(item=>String(item.id)===String(values.get('exerciseId'))),count=Math.floor(Number(values.get('sets')));
+    event.preventDefault();const form=event.currentTarget,values=new FormData(form),exercise=exercises.find(item=>String(item.id)===String(values.get('exerciseId'))),count=3;
     if(!exercise){NV.toast('Digite e selecione um exercício da lista.');return}
-    if(!Number.isFinite(count)||count<1){NV.toast('Informe ao menos uma série planejada.');return}
     const current=await activeSession();if(!current){NV.toast('Não há treino iniciado para atualizar.');return}
     current.exercises=Array.isArray(current.exercises)?current.exercises:[];
     current.exercises.push({sessionId:NV.id(),exerciseId:exercise.id,name:exercise.name,plannedSets:count,plannedReps:'',targetLoadKg:'',sets:Array.from({length:count},()=>({kg:'',reps:'',completed:false}))});
@@ -81,7 +80,7 @@
    const current=session?.exercises?.find(item=>item.sessionId===sessionId);if(!current)return;
    const choices=exercises.filter(item=>String(item.id)!==String(current.exerciseId));
    if(!choices.length){NV.toast('Cadastre outro exercício na biblioteca para poder substituir este.');return}
-   showModal('Substituir exercício',`<form id="active-fix-replace-form"><p class="source-note">Ao substituir, as séries registradas neste exercício serão apagadas para evitar associar os dados ao exercício errado.</p><div class="field-grid">${pickerMarkup('active-fix-replace-exercise','Novo exercício')}</div><div class="form-actions"><button type="button" class="btn secondary" data-fix-close>Cancelar</button><button type="submit" class="btn">Substituir exercício</button></div></form>`);
+   showModal('Substituir',`<form id="active-fix-replace-form"><p class="source-note">Ao substituir, as séries registradas neste exercício serão apagadas para evitar associar os dados ao exercício errado.</p><div class="field-grid">${pickerMarkup('active-fix-replace-exercise','Novo exercício')}</div><div class="form-actions"><button type="button" class="btn secondary" data-fix-close>Cancelar</button><button type="submit" class="btn">Substituir</button></div></form>`);
    bindPicker('active-fix-replace-exercise',choices);
    modalRoot.querySelector('[data-fix-close]').onclick=closeModal;
    $('#active-fix-replace-form').onsubmit=async event=>{

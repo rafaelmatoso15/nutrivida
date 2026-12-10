@@ -24,14 +24,14 @@
   display:flex;
   flex-direction:column;
   width:min(560px,100%);
-  height:min(74dvh,600px);
+  height:auto;
   max-height:74dvh;
   padding-bottom:18px!important;
   overflow:hidden;
 }
 #modal-root .modal:has(#plate-meals-form) #plate-meals-form{
   display:flex;
-  flex:1 1 auto;
+  flex:0 1 auto;
   min-height:0;
   flex-direction:column;
 }
@@ -94,6 +94,19 @@
   #modal-root .modal:has(#plate-meals-form) .meal-config-row [data-move]{width:30px;min-width:30px;height:30px;min-height:30px}
   #modal-root .modal:has(#plate-meals-form) .meal-config-row [data-remove-meal]{grid-column:auto!important;justify-self:stretch;width:30px;min-width:30px;height:30px;min-height:30px}
 }
+
+/* Organizar refeições: ações no padrão compacto do Diário, no rodapé do modal. */
+#modal-root .modal:has(#plate-meals-form){position:relative;padding-bottom:76px!important}
+#modal-root .modal:has(#plate-meals-form) #plate-meal-config-list{gap:4px;margin:8px 0}
+#modal-root .modal:has(#plate-meals-form) .plate-meal-actions.food-flow-actionbar{
+  position:absolute!important;z-index:3;right:auto!important;bottom:16px!important;left:50%!important;
+  align-self:auto;display:inline-flex;justify-content:center;gap:0;width:max-content;max-width:calc(100% - 32px);
+  flex:0 0 auto;transform:translateX(-50%)!important;margin:0!important;padding:4px;
+  border:1px solid #303234;border-radius:999px;background:#202123;box-shadow:0 8px 24px #0006;
+}
+#modal-root .modal:has(#plate-meals-form) .plate-meal-actions .btn{flex:0 0 auto;min-width:88px;min-height:36px;padding:7px 15px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:12px}
+#modal-root .modal:has(#plate-meals-form) .plate-meal-actions .btn[data-meal-organize-save]{min-width:62px;border-left:0;border-radius:999px;background:var(--accent);color:#102017}
+#modal-root .modal:has(#plate-meals-form) .plate-meal-actions .btn[data-meal-organize-save]:hover{background:var(--accent2)}
 
 /* Alimentos e receitas: Editar/Excluir ficam sob o cartão até o gesto de deslizar. */
 .nv-food-recipe-card{
@@ -160,4 +173,13 @@
   .nv-food-recipe-card>.training-swipe-content{padding:10px 48px 10px 10px}
   .nv-food-recipe-card>.swipe-actions{width:142px}
   .nv-food-recipe-card.swipe-open>.training-swipe-content{transform:translateX(-142px)}
+}
+
+/* Espaçamento compacto: impede que as linhas da lista se estiquem para preencher o modal. */
+#modal-root .modal:has(#plate-meals-form) #plate-meal-config-list{
+  flex:0 1 auto;
+  gap:2px;
+  row-gap:2px;
+  align-content:start;
+  grid-auto-rows:max-content;
 }

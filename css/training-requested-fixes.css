@@ -17,4 +17,41 @@
 
 /* Oculta somente o aviso de carregamento; mensagens de erro continuam visíveis. */
 .exercise-gif-viewer-status:not(.error){display:none!important}
-@media(max-width:680px){#modal-root .modal:has(#plan-form){padding:14px}.training-plan-exercise-dropdown>summary{padding:8px}}
+
+/* O painel iniciado contém o dropdown e toda a lista de exercícios em um único cartão. */
+.active-workout-dropdown{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.active-workout-dropdown>.active-workout-card{border:0!important;border-radius:0!important;background:transparent!important}
+.active-workout-dropdown>.active-workout-details{margin:0!important;padding:0 12px 12px;border-top:1px solid var(--line)}
+.active-workout-dropdown>.active-workout-details>.section-head{padding-top:9px}
+.training-progress-mobile{margin:14px 0 12px!important}
+
+/* Os resultados do seletor ficam acima das ações fixas enquanto a lista está aberta. */
+#modal-root .modal:has(#active-fix-replace-form){overflow:visible!important}
+#modal-root .modal:has(#active-fix-replace-form) .session-exercise-picker{z-index:50}
+#modal-root .modal:has(#active-fix-replace-form) .session-exercise-results{z-index:80;max-height:min(48vh,360px)}
+#modal-root .modal:has(#active-fix-replace-form) .form-actions{z-index:10}
+@media(max-width:680px){
+ #modal-root .modal:has(#plan-form){padding:14px}
+ .training-plan-exercise-dropdown>summary{padding:8px}
+ .active-workout-dropdown>.active-workout-details{padding-inline:9px}
+}
+
+/* Mantém somente o cartão externo de Fichas e o cartão da ficha, sem moldura intermediária. */
+#view .card:has(.training-plan-card-content) .training-swipe-card{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important}
+
+/* Janela compacta para adicionar exercício ao treino iniciado. */
+#modal-root .modal.active-add-exercise-modal{width:min(440px,100%);padding:16px}
+#modal-root .modal.active-add-exercise-modal h2{margin:0 0 10px}
+#active-fix-add-form .field-grid{gap:8px}
+#active-fix-add-form .form-actions{margin-top:12px}
+@media(max-width:680px){#modal-root .modal.active-add-exercise-modal{padding:14px}}
+
+/* Treino iniciado encapsulado no painel principal, como as demais áreas da tela. */
+#view .active-workout-panel{margin:0 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#view .active-workout-panel>.section-head{margin:0 0 10px}
+
+/* Iniciar treino fica acima de Musculação; + Ficha permanece alinhado à direita do título. */
+#view .training-start-row{display:flex;justify-content:flex-start;margin:0 0 -12px}
+#view .training-start-row[hidden]{display:none!important}
+#view .training-start-button{background:#397fdb;color:#fff}
+@media(max-width:680px){#view .active-workout-panel{padding:12px}#view .training-start-row{margin-bottom:-12px}}

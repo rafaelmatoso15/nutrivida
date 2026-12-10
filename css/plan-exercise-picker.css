@@ -29,4 +29,6 @@
 .nv-plan-picker-back{background:#111;color:#fff;border:1px solid #414743;font-size:31px;font-weight:500}
 .nv-plan-picker-add{background:#32c98b;color:#082217;font-size:36px}
 .nv-plan-picker-fab:hover,.nv-plan-picker-fab:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-@media(max-width:680px){#modal-root .nv-plan-picker-modal{padding:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.nv-plan-picker-item{padding:9px 49px 9px 9px}.nv-plan-picker-count{margin-bottom:8px}.nv-plan-picker-list{padding-bottom:104px}#modal-root .nv-picker-exercise-row{grid-template-columns:1fr 1fr}.nv-plan-picker-exercise-info{grid-column:1/-1}.nv-picker-exercise-row .plan-row-actions{grid-column:1/-1;justify-content:flex-start}.nv-plan-picker-fab{width:54px;height:54px}}
+#modal-root .nv-plan-picker-actions{z-index:60}
+#modal-root .nv-plan-picker-actions>.btn[hidden]{display:none!important}
+@media(max-width:680px){#modal-root .nv-plan-picker-modal{padding:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.nv-plan-picker-item{padding:9px 49px 9px 9px}.nv-plan-picker-count{margin-bottom:8px}.nv-plan-picker-list{padding-bottom:104px}#modal-root .nv-picker-exercise-row{grid-template-columns:1fr 1fr}.nv-plan-picker-exercise-info{grid-column:1/-1}.nv-picker-exercise-row .plan-row-actions{grid-column:1/-1;justify-content:flex-start}}
