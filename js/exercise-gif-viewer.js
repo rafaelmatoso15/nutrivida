@@ -24,7 +24,7 @@
   if(!closeButton)return;
   event.preventDefault();event.stopImmediatePropagation();closeViewer();
  },true);
- window.openExerciseGif=async function openExerciseGif(id){
+ window.openExerciseGif=async function openExerciseGif(idOrItem){
   const root=document.querySelector('#modal-root');if(!root)return;
   const existing=viewerBackdrop();if(existing)existing.remove();
   returnFocus=document.activeElement;
@@ -33,14 +33,16 @@
   if(!backdrop||!frame)return;
   requestAnimationFrame(()=>backdrop.querySelector('[data-gif-viewer-close]')?.focus({preventScroll:true}));
   try{
-   const exercises=await window.NVDB.all('exercises');
+   const supplied=typeof idOrItem==='object'&&idOrItem?idOrItem:null;
+   const items=supplied?[supplied]:await window.NVDB.all('exercises');
    if(!backdrop.isConnected)return;
-   const exercise=exercises.find(item=>String(item.id)===String(id));
-   if(!exercise)throw Error('Não foi possível localizar este exercício.');
-   title.textContent=exercise.name||'Demonstração do exercício';
+   const exercise=supplied||items.find(item=>String(item.id)===String(idOrItem));
+   if(!exercise)throw Error('Não foi possível localizar este item.');
+   const isCardio=exercise.mediaType==='cardio';
+   title.textContent=exercise.name||`Demonstração de ${isCardio?'cardio':'exercício'}`;
    const url=directGifUrl(exercise.gifUrl||exercise.driveLink);
-   if(!url)throw Error('Este exercício não possui GIF cadastrado.');
-   const image=document.createElement('img');image.alt=`GIF animado: ${exercise.name||'exercício'}`;image.loading='eager';image.decoding='async';image.referrerPolicy='no-referrer';
+   if(!url)throw Error(`Este ${isCardio?'cardio':'exercício'} não possui GIF cadastrado.`);
+   const image=document.createElement('img');image.alt=`GIF animado: ${exercise.name|| (isCardio?'cardio':'exercício')}`;image.loading='eager';image.decoding='async';image.referrerPolicy='no-referrer';
    image.onload=()=>{if(status.isConnected)status.remove()};
    image.onerror=()=>{if(status.isConnected){status.textContent='Não foi possível carregar este GIF. Verifique o compartilhamento do arquivo.';status.classList.add('error')}};
    frame.append(image);image.src=url;

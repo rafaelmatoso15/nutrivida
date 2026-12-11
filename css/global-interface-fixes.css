@@ -20,7 +20,7 @@
   box-shadow:0 8px 24px #0006;
 }
 #modal-root .modal-backdrop:last-child .modal:has(.form-actions){
-  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  padding-bottom:calc(128px + env(safe-area-inset-bottom));
 }
 #modal-root .modal-backdrop:last-child .modal .form-actions>.btn{
   flex:0 0 auto;

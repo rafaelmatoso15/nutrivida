@@ -5,13 +5,14 @@
  const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const normalize=value=>String(value??'').trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  let currentForm=null,activePicker=null;
- const pickerMarkup=()=>`<div class="modal-backdrop nv-plan-picker-backdrop"><section class="modal nv-plan-picker-modal" role="dialog" aria-modal="true" aria-labelledby="nv-plan-picker-title"><h2 id="nv-plan-picker-title">Adicionar exercícios à ficha</h2><div class="nv-plan-picker-tools"><label for="nv-plan-picker-group">Filtrar por grupo muscular<select id="nv-plan-picker-group" class="search"><option value="__favorites__">Favoritos</option><option value="">Todos os grupos</option></select></label></div><p class="nv-plan-picker-count" aria-live="polite">Selecione um ou mais exercícios.</p><div class="nv-plan-picker-list" role="group" aria-label="Exercícios disponíveis"><div class="empty">Carregando exercícios…</div></div><div class="form-actions nv-plan-picker-actions"><button type="button" class="btn secondary" data-plan-picker-cancel>Cancelar</button><button type="button" class="btn" data-plan-picker-add hidden>Salvar</button></div></section></div>`;
+ const pickerMarkup=()=>`<div class="modal-backdrop nv-plan-picker-backdrop"><section class="modal nv-plan-picker-modal" role="dialog" aria-modal="true" aria-labelledby="nv-plan-picker-title"><h2 id="nv-plan-picker-title">Adicionar exercícios à ficha</h2><div class="nv-plan-picker-tools"><label for="nv-plan-picker-search">Pesquisar exercício<input id="nv-plan-picker-search" class="search" type="search" autocomplete="off" placeholder="Digite o nome do exercício"></label><label for="nv-plan-picker-group">Filtrar por grupo muscular<select id="nv-plan-picker-group" class="search"><option value="__favorites__">Favoritos</option><option value="">Todos os grupos</option></select></label></div><p class="nv-plan-picker-count" aria-live="polite">Selecione um ou mais exercícios.</p><div class="nv-plan-picker-list" role="group" aria-label="Exercícios disponíveis"><div class="empty">Carregando exercícios…</div></div><div class="form-actions nv-plan-picker-actions"><button type="button" class="btn secondary" data-plan-picker-cancel>Cancelar</button><button type="button" class="btn" data-plan-picker-add hidden>Salvar</button></div></section></div>`;
  function updatePicker(){
   if(!activePicker)return;
-  const {backdrop,exercises,selected}=activePicker,group=backdrop.querySelector('#nv-plan-picker-group').value,list=backdrop.querySelector('.nv-plan-picker-list');
+  const {backdrop,exercises,selected}=activePicker,group=backdrop.querySelector('#nv-plan-picker-group').value,query=normalize(backdrop.querySelector('#nv-plan-picker-search').value),list=backdrop.querySelector('.nv-plan-picker-list');
   let filtered=group==='__favorites__'?exercises.filter(ex=>!!ex.favorite):exercises.filter(ex=>!group||String(ex.group||'')===group);
+  if(query)filtered=filtered.filter(ex=>normalize(ex.name).includes(query));
   filtered=[...filtered].sort((a,b)=>(Number(!!b.favorite)-Number(!!a.favorite))||String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
-  if(!filtered.length){list.innerHTML=group==='__favorites__'?'<div class="empty">Você ainda não tem exercícios favoritos. Marque uma estrela ou escolha um grupo.</div>':'<div class="empty">Nenhum exercício neste grupo.</div>';return}
+  if(!filtered.length){list.innerHTML=query?'<div class="empty">Nenhum exercício corresponde à pesquisa e ao grupo selecionado.</div>':group==='__favorites__'?'<div class="empty">Você ainda não tem exercícios favoritos. Marque uma estrela ou escolha um grupo.</div>':'<div class="empty">Nenhum exercício neste grupo.</div>';return}
   list.innerHTML=filtered.map(ex=>{const id=String(ex.id),checked=selected.has(id),thumb=window.NVExerciseMedia?.thumbMarkup?.(ex,40)||'',favorite=!!ex.favorite;return `<div class="nv-plan-picker-item${checked?' selected':''}" role="checkbox" aria-checked="${checked}" tabindex="0" data-plan-exercise-id="${esc(id)}"><span class="nv-plan-picker-check" aria-hidden="true">${checked?'✓':''}</span>${thumb}<span class="nv-plan-picker-name"><strong>${esc(ex.name||'Exercício')}</strong><small>${esc(ex.group||'Sem grupo')}${ex.equipment?' · '+esc(ex.equipment):''}</small></span><button type="button" class="nv-exercise-favorite" data-exercise-favorite="${esc(id)}" aria-label="${favorite?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${favorite}" title="${favorite?'Remover dos':'Adicionar aos'} favoritos">${favorite?'★':'☆'}</button></div>`}).join('');
  }
  function updateCount(){if(!activePicker)return;const count=activePicker.selected.size;activePicker.backdrop.querySelector('.nv-plan-picker-count').textContent=count?`${count} ${count===1?'exercício selecionado':'exercícios selecionados'}. Toque para marcar ou desmarcar.`:'Selecione um ou mais exercícios.';activePicker.backdrop.querySelector('[data-plan-picker-add]').hidden=count===0}
@@ -32,6 +33,7 @@
   activePicker={backdrop:layer,exercises:[],selected:new Set(),focus:button};
   layer.querySelector('[data-plan-picker-cancel]').addEventListener('click',closePicker);
   layer.querySelector('#nv-plan-picker-group').addEventListener('change',updatePicker);
+  layer.querySelector('#nv-plan-picker-search').addEventListener('input',event=>{const group=layer.querySelector('#nv-plan-picker-group');if(group.value==='__favorites__'&&event.currentTarget.value.trim())group.value='';updatePicker()});
   const list=layer.querySelector('.nv-plan-picker-list');
   list.addEventListener('click',event=>{
    if(event.target.closest('[data-exercise-favorite]'))return;
@@ -47,7 +49,7 @@
    chosen.forEach(ex=>list.append(makePlanRow(ex)));
    closePicker();
   });
-  requestAnimationFrame(()=>layer.querySelector('#nv-plan-picker-group')?.focus({preventScroll:true}));
+  requestAnimationFrame(()=>layer.querySelector('#nv-plan-picker-search')?.focus({preventScroll:true}));
   try{
    const exercises=await window.NVDB.all('exercises');if(!layer.isConnected)return;
    activePicker.exercises=exercises;

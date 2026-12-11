@@ -1,0 +1,19 @@
+/* Pesquisa das bibliotecas e dos seletores de exercícios. */
+.nv-library-search-field{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:13px;font-weight:650}
+.nv-library-search-field .search{width:100%;min-width:0}
+.exercise-library-tools:has(.nv-library-search-field){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:10px}
+.exercise-library-tools:has(.nv-library-search-field)>label:not(.nv-library-search-field){display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:650}
+.exercise-library-tools:has(.nv-library-search-field)>.btn{justify-self:start}
+.cardio-library-tools:has(#nv-cardio-library-search){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:10px}
+.cardio-library-tools:has(#nv-cardio-library-search)>.btn{width:max-content;max-width:100%}
+.cardio-library-tools:has(#nv-cardio-library-search)>.source-note{margin:0}
+#view .card:has(.training-plan-card-content)>h2{margin-bottom:2px}
+#view .card:has(.training-plan-card-content) .list{gap:2px}
+#modal-root .nv-active-picker-modal .nv-plan-picker-tools{display:grid;gap:10px}
+#modal-root .nv-active-picker-modal .nv-plan-picker-tools label{width:100%;max-width:520px}
+@media(max-width:680px){
+ .exercise-library-tools:has(.nv-library-search-field)>.btn{width:100%}
+ .cardio-library-tools:has(#nv-cardio-library-search)>.btn{width:100%;justify-self:stretch}
+ #view .card:has(.training-plan-card-content)>h2{margin-bottom:2px}
+ #view .card:has(.training-plan-card-content) .list{gap:2px}
+}

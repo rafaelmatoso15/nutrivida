@@ -123,11 +123,9 @@
   }catch(error){NV.toast(errorMessage(error))}
  }
  document.addEventListener('click',event=>{
-  const add=event.target.closest('[data-active-add-exercise]');
-  const replace=event.target.closest('[data-active-exercise-replace]');
   const profile=event.target.closest('[data-action="edit-profile"]');
-  if(!add&&!replace&&!profile)return;
+  if(!profile)return;
   event.preventDefault();event.stopImmediatePropagation();
-  if(add)void addExercise();else if(replace)void replaceExercise(replace.dataset.activeExerciseReplace);else void editProfile();
+  void editProfile();
  },true);
 })();
