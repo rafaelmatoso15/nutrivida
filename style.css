@@ -351,3 +351,63 @@ body.food-flow-open{overflow:hidden}
 .training-card-exercises{display:grid;gap:5px;margin-top:9px}.training-card-exercise{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 0;border-top:1px solid var(--line)}.training-card-exercise>.exercise-gif-trigger{flex-basis:28px}.training-card-exercise>span{display:grid;min-width:0;gap:2px;color:var(--text);font-size:13px;overflow-wrap:anywhere}.training-card-exercise>span>strong{font-size:13px}.training-card-exercise>span>small{color:var(--muted);font-size:11px}.training-plan-card-content .row-main{width:100%}
 .active-exercise-content{display:flex;align-items:center;gap:8px;padding:9px!important}.active-exercise-content>.exercise-gif-trigger{flex:0 0 28px}.active-exercise-content>.active-exercise-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;padding:3px;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.active-exercise-item .row-main{flex:1;min-width:0}
 @media(max-width:680px){.active-exercise-content{padding:8px!important}.exercise-gif-viewer-frame{width:min(82vw,360px);height:min(82vw,360px)}}
+
+
+/* Ajuste de componentes de receita no registro do Diário */
+.food-flow-recipe-components{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.food-flow-recipe-components h3{margin:0 0 6px;font-size:17px}
+.food-flow-recipe-components>.food-flow-hint{margin:0 0 10px;color:var(--muted);font-size:12px}
+.food-flow-recipe-component{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.food-flow-recipe-component>div:first-child{min-width:0}
+.food-flow-recipe-component strong,.food-flow-recipe-component small{display:block}
+.food-flow-recipe-component strong{overflow-wrap:anywhere}
+.food-flow-recipe-component small{color:var(--muted);font-size:13px}
+.food-flow-component-actions{display:flex;gap:8px;flex:0 0 auto}
+.food-flow-component-actions button{width:40px;height:40px;border:0;border-radius:50%;background:var(--panel2);color:var(--text);font-size:24px;line-height:1}
+@media(max-width:680px){.food-flow-recipe-component{gap:8px}.food-flow-component-actions{gap:6px}.food-flow-component-actions button{width:38px;height:38px}}
+
+
+/* Diário: ações compactas persistentes e cabeçalho realmente centralizado */
+.food-flow-header{display:grid;grid-template-columns:42px minmax(0,1fr) auto;justify-content:initial}
+.food-flow-header>.food-flow-back{position:relative;z-index:1}
+.food-flow-header>.food-flow-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 132px);max-height:2.8em;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.food-flow-header>.food-flow-next{grid-column:3;position:relative;z-index:1}
+.food-flow-actionbar{position:fixed;z-index:38;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:0;padding:4px;border:1px solid #303234;border-radius:999px;background:#202123;box-shadow:0 8px 24px #0006;color:#fff}
+.food-flow-actionbar button{min-height:36px;padding:7px 15px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:700;white-space:nowrap}
+.food-flow-actionbar button+button{border-left:1px solid #3b3d3f;border-radius:0 999px 999px 0}
+.food-flow-actionbar button:hover,.food-flow-actionbar button:focus-visible{background:#343638;outline:none}
+.food-flow-actionbar button:disabled{opacity:.42;cursor:not-allowed}
+.food-flow-footer{position:fixed;z-index:38;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));left:auto;display:flex;width:max-content;align-items:center;gap:8px;padding:4px 5px 4px 13px;border:1px solid #303234;border-radius:999px;background:#202123;box-shadow:0 8px 24px #0006;color:#fff;font-size:12px}
+.food-flow-footer button{min-height:36px;padding:7px 15px;border:0;border-left:1px solid #3b3d3f;border-radius:0 999px 999px 0;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:700}
+.food-flow-content{padding-bottom:100px}
+.food-flow-results{padding-bottom:130px}
+.food-flow-overlay:has(.food-flow-next-bar) .food-flow-searchbar{bottom:calc(76px + env(safe-area-inset-bottom))}
+.food-flow-component-edit{display:grid;gap:2px;width:100%;padding:0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.food-flow-component-edit strong{overflow-wrap:anywhere}
+.food-flow-component-edit small{color:var(--muted);font-size:13px}
+.food-flow-component-edit:hover strong,.food-flow-component-edit:focus-visible strong{color:var(--accent)}
+.food-flow-component-edit:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:680px){
+ .food-flow-header>.food-flow-title{width:calc(100% - 104px);font-size:18px}
+ .food-flow-actionbar,.food-flow-footer{right:12px;bottom:calc(10px + env(safe-area-inset-bottom))}
+ .food-flow-actionbar button,.food-flow-footer button{min-height:36px;padding:7px 14px;font-size:12px}
+ .food-flow-content{padding-bottom:98px}
+ .food-flow-overlay:has(.food-flow-next-bar) .food-flow-searchbar{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+
+
+/* Ajustes solicitados: centralizar ações do fluxo de adição e destacar Próximo/Salvar em verde */
+.food-flow-actionbar,.food-flow-footer{right:auto;left:50%;transform:translateX(-50%)}
+.food-flow-actionbar button[data-flow-action="next"],
+.food-flow-actionbar button[data-flow-action="detail-save"],
+.food-flow-actionbar button[data-flow-action="ingredient-save"],
+.food-flow-actionbar button[data-flow-action="save-meal"],
+.food-flow-actionbar button[type="submit"],
+.food-flow-footer button{border-left:0;border-radius:999px;background:var(--accent);color:#102017}
+.food-flow-actionbar button[data-flow-action="next"]:hover,
+.food-flow-actionbar button[data-flow-action="detail-save"]:hover,
+.food-flow-actionbar button[data-flow-action="ingredient-save"]:hover,
+.food-flow-actionbar button[data-flow-action="save-meal"]:hover,
+.food-flow-actionbar button[type="submit"]:hover,
+.food-flow-footer button:hover{background:var(--accent2)}
+.food-flow-actionbar button:disabled,.food-flow-footer button:disabled{opacity:.42;cursor:not-allowed}

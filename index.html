@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101412"><meta name="description" content="Seu diário de nutrição, água e treinos sincronizado com sua conta.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/training-requested-fixes.css"><link rel="stylesheet" href="css/plan-exercise-picker.css"><link rel="stylesheet" href="css/global-interface-fixes.css"><link rel="stylesheet" href="css/requested-screen-adjustments.css"><link rel="stylesheet" href="css/history-water-requested-fixes.css"><link rel="stylesheet" href="css/exercise-search-enhancements.css"><link rel="stylesheet" href="css/drive-link-converter.css"><link rel="stylesheet" href="css/cardio-gif-enhancements.css">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/training-requested-fixes.css"><link rel="stylesheet" href="css/plan-exercise-picker.css"><link rel="stylesheet" href="css/global-interface-fixes.css"><link rel="stylesheet" href="css/requested-screen-adjustments.css"><link rel="stylesheet" href="css/history-water-requested-fixes.css"><link rel="stylesheet" href="css/exercise-search-enhancements.css"><link rel="stylesheet" href="css/drive-link-converter.css"><link rel="stylesheet" href="css/cardio-gif-enhancements.css"><link rel="stylesheet" href="css/food-label-camera.css">
 <title>NutriVida — Nutrição e treino</title>
 </head><body>
 <div id="auth-root" aria-live="polite"></div>
@@ -28,5 +28,5 @@
  document.addEventListener('keydown',event=>{const current=activeDialog();if(!current)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();return}if(event.key!=='Tab')return;const items=focusable(current);if(!items.length){event.preventDefault();current.focus({preventScroll:true});return}const first=items[0],last=items[items.length-1];if(event.shiftKey&&(document.activeElement===first||!current.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!current.contains(document.activeElement))){event.preventDefault();first.focus()}},false);
 })();
 </script>
-<script src="js/dialog-action-positioning.js"></script><script src="js/requested-screen-adjustments.js"></script><script src="js/history-water-requested-fixes.js"></script><script src="js/exercise-search-enhancements.js"></script><script src="js/drive-link-converter.js"></script><script src="js/cardio-gif-enhancements.js"></script>
+<script src="js/dialog-action-positioning.js"></script><script src="js/requested-screen-adjustments.js"></script><script src="js/history-water-requested-fixes.js"></script><script src="js/exercise-search-enhancements.js"></script><script src="js/drive-link-converter.js"></script><script src="js/cardio-gif-enhancements.js"></script><script src="js/food-label-camera.js"></script>
 </body></html>

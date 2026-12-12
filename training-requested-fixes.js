@@ -41,5 +41,45 @@
    summary.append(label,arrow);details.append(summary,exerciseList);main.replaceChildren(details);
   });
  };
- if(view){new MutationObserver(setupPlanDropdowns).observe(view,{childList:true,subtree:true});setupPlanDropdowns()}
+ const setupTrainingLayout=()=>{
+  if(!view)return;
+  const mobileProgress=view.querySelector('.training-progress-mobile');
+  const cardioHeading=[...view.querySelectorAll('.section-head h2')].find(node=>node.textContent.trim()==='Cardio');
+  const cardioSection=cardioHeading?.closest('.section-head');
+  if(mobileProgress&&cardioSection&&(mobileProgress.parentElement!==cardioSection.parentElement||mobileProgress.nextElementSibling!==cardioSection))cardioSection.parentElement.insertBefore(mobileProgress,cardioSection);
+
+  const panel=view.querySelector('.active-workout-panel');
+  const workoutCard=panel?.querySelector('.active-workout-card');
+  if(!panel||!workoutCard)return;
+  let dropdown=workoutCard.closest('.active-workout-dropdown');
+  if(!dropdown){
+   dropdown=document.createElement('div');dropdown.className='active-workout-dropdown';
+   panel.insertBefore(dropdown,workoutCard);dropdown.append(workoutCard);
+  }
+  const details=panel.querySelector(':scope > .active-workout-details');
+  if(details&&details.parentElement!==dropdown)dropdown.append(details);
+ };
+ const setupTrainingControls=()=>{
+  if(!view)return;
+  const heading=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Musculação');
+  const startButton=view.querySelector('[data-action="start-workout"]');
+  if(!heading||!startButton)return;
+  let row=view.querySelector('.training-start-row');
+  if(!row){row=document.createElement('div');row.className='training-start-row';heading.before(row)}
+  if(startButton.parentElement!==row)row.append(startButton);
+  startButton.classList.add('training-start-button');
+  row.hidden=!!view.querySelector('.active-workout-panel');
+ };
+ const setupRegisteredSeriesLabels=()=>{
+  if(!view)return;
+  view.querySelectorAll('.active-exercise-item .row-main small').forEach(node=>{
+   const match=node.textContent.match(/^(\d+)\s+de\s+\d+\s+Séries(.*)$/);
+   if(!match)return;
+   const count=Number(match[1]);
+   const label=`${count} ${count===1?'Série registrada':'Séries registradas'}`;
+   node.textContent=`${label}${match[2]}`;
+  });
+ };
+ const setup=()=>{setupPlanDropdowns();setupTrainingLayout();setupTrainingControls();setupRegisteredSeriesLabels()};
+ if(view){new MutationObserver(setup).observe(view,{childList:true,subtree:true});setup()}
 })();

@@ -1,0 +1,12 @@
+.field:has(> label[for="exercise-gif-url"]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px}.field:has(> label[for="exercise-gif-url"])>label{grid-column:1;grid-row:1;margin:0}.field:has(> label[for="exercise-gif-url"])>.nv-drive-convert-button{grid-column:2;grid-row:1;justify-self:end}.field:has(> label[for="exercise-gif-url"])>input{grid-column:1/-1;grid-row:2;width:100%}
+.nv-drive-convert-button{border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px;font-weight:650;line-height:1.2;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.nv-drive-convert-button:hover{border-color:var(--accent);color:var(--accent2)}
+.nv-drive-convert-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#000a}
+.nv-drive-convert-dialog{width:min(420px,100%);padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow)}
+.nv-drive-convert-dialog h3{margin:0 0 14px;font-size:18px}
+.nv-drive-convert-dialog label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+.nv-drive-convert-dialog input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--text);font:inherit}
+.nv-drive-convert-dialog input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.nv-drive-convert-error{margin:8px 0 0;color:var(--danger);font-size:13px}
+.nv-drive-convert-actions{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.nv-drive-convert-actions .btn{min-width:88px}
