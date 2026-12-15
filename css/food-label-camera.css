@@ -1,0 +1,14 @@
+#modal-root .modal:has(> .nv-food-camera-button){position:relative}
+#modal-root .modal:has(> .nv-food-camera-button) > h2{padding-right:54px}
+#modal-root .nv-food-camera-button{position:absolute;top:12px;right:16px;width:42px;height:42px;display:grid;place-items:center;padding:9px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);color:var(--text);cursor:pointer;z-index:2}
+#modal-root .nv-food-camera-button:hover,#modal-root .nv-food-camera-button:focus-visible{border-color:var(--accent);color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+#modal-root .nv-food-camera-button svg{width:23px;height:23px;fill:currentColor}
+#modal-root .nv-food-camera-backdrop{z-index:1000}
+#modal-root .nv-food-camera-modal{width:min(480px,100%);max-height:min(90dvh,760px);overflow-y:auto}
+#modal-root .nv-food-camera-modal>h2{padding-right:0}
+#modal-root .nv-food-camera-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+#modal-root .nv-food-photo-preview{margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-align:center}
+#modal-root .nv-food-photo-preview[hidden]{display:none}
+#modal-root .nv-food-photo-preview img{display:block;max-width:100%;max-height:38dvh;margin:0 auto;object-fit:contain;border-radius:8px}
+#modal-root .nv-food-camera-status{min-height:24px;margin:10px 0;color:var(--muted);font-size:13px}
+@media(max-width:680px){#modal-root .nv-food-camera-modal{width:min(100%,480px);max-height:90dvh}}

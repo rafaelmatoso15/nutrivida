@@ -9,6 +9,8 @@
 .cardio-library-tools:has(#nv-cardio-library-search)>.source-note{margin:0}
 #view .card:has(.training-plan-card-content)>h2{margin-bottom:2px}
 #view .card:has(.training-plan-card-content) .list{gap:2px}
+#view .card:has(.training-plan-card-content) .training-plan-card-content{padding-block:2px!important}
+#view .card:has(.training-plan-card-content) .training-plan-exercise-dropdown{margin-top:0}
 #modal-root .nv-active-picker-modal .nv-plan-picker-tools{display:grid;gap:10px}
 #modal-root .nv-active-picker-modal .nv-plan-picker-tools label{width:100%;max-width:520px}
 @media(max-width:680px){
