@@ -1,0 +1,181 @@
+/* Resumo de data, calorias e macros na tela Diário. */
+.diary-daily-summary{display:grid;gap:14px;margin:0 0 20px}
+.diary-date-bar{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;min-height:52px;padding:4px 7px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 4px 14px rgba(31,75,48,.035)}
+.diary-date-arrow{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--accent);font-size:24px;font-weight:700;line-height:1}
+.diary-date-arrow:hover{background:var(--panel2)}
+.diary-date-center{position:relative;display:grid;place-items:center;min-width:0;height:40px;color:var(--text);font-weight:760;text-align:center}
+.diary-date-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.diary-calorie-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.diary-calorie-card{display:flex;min-height:76px;flex-direction:column;justify-content:center;gap:3px;padding:12px 16px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:0 4px 14px rgba(31,75,48,.035)}
+.diary-calorie-card small{color:var(--muted);font-size:12px}
+.diary-calorie-card strong{color:var(--text);font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+.diary-calorie-card strong span{color:var(--accent);font-size:12px;font-weight:500}
+.diary-macros-card{display:grid;width:100%;gap:13px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 6px 18px rgba(31,75,48,.045);color:var(--text);text-align:initial;cursor:pointer}
+.diary-macros-title{font-size:17px;font-weight:780;line-height:1.2}
+.diary-macro-labels,.diary-macro-grams-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px}
+.diary-macro-label{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap}
+.diary-macro-label span{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:var(--macro-color)}
+.diary-macro-label strong{overflow:hidden;color:var(--macro-color);font-size:15px;font-weight:780;text-overflow:ellipsis}
+.diary-macro-label.carbs{--macro-color:#bc70e8}.diary-macro-label.fat{--macro-color:#ee6f80}.diary-macro-label.protein{--macro-color:#d6b526}
+.diary-macro-track{display:flex;width:100%;height:14px;overflow:hidden;border-radius:999px;background:var(--panel2)}
+.diary-macro-track>span{display:flex;height:100%;flex:0 0 auto;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:14px;font-weight:780;white-space:nowrap}
+.diary-macro-track>span:first-child{border-radius:999px 0 0 999px}
+.diary-macro-track>span:last-child{border-radius:0 999px 999px 0}
+.diary-macro-grams-row{color:#495363;font-size:21px;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.diary-macros-card:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+@media(max-width:680px){
+  .diary-daily-summary{gap:12px;margin-bottom:18px}
+  .diary-date-bar{min-height:50px;border-radius:17px}
+  .diary-calorie-cards{gap:10px}
+  .diary-calorie-card{min-height:74px;padding:11px 13px;border-radius:18px}
+  .diary-calorie-card small{font-size:11px}
+  .diary-calorie-card strong{font-size:19px}
+  .diary-macros-card{gap:12px;padding:16px 12px 15px;border-radius:20px}
+  .diary-macro-labels,.diary-macro-grams-row{gap:4px}
+  .diary-macro-label{gap:5px}
+  .diary-macro-label span{width:9px;height:9px;flex-basis:9px}
+  .diary-macro-label strong{font-size:12px}
+  .diary-macro-track{height:12px}
+  .diary-macro-track>span{font-size:12px}
+  .diary-macro-grams-row{font-size:18px}
+}
+@media(max-width:360px){
+  .diary-macro-labels{gap:2px}
+  .diary-macro-label{gap:3px}
+  .diary-macro-label strong{font-size:10px}
+}
+
+/* Percentuais centralizados sobre as faixas de cada macro. */
+.diary-macro-track{position:relative;display:block;height:18px;overflow:hidden;border-radius:999px}
+.diary-macro-segments{position:absolute!important;inset:0;display:flex!important;height:100%!important;flex:none!important;overflow:hidden!important;border-radius:inherit}
+.diary-macro-segment{display:block;height:100%;flex:0 0 auto}
+.diary-macro-track>.diary-macro-percent{position:absolute;top:50%;z-index:1;display:block;width:auto;height:auto;flex:none;overflow:visible;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.2);pointer-events:none}
+.diary-macro-grams-row{font-size:16px;font-weight:750}
+@media(max-width:680px){.diary-macro-track{height:18px}.diary-macro-track>.diary-macro-percent{font-size:10px}.diary-macro-grams-row{font-size:15px;font-weight:750}}
+
+/* Cartões expansíveis de refeições no Diário. */
+.diary-meals-heading{align-items:center;margin-top:22px;margin-bottom:12px}
+.diary-meals-heading h2{font-size:19px}
+.diary-organize-meals{min-height:38px;padding:7px 12px;border-radius:12px;font-size:13px;white-space:nowrap}
+.plate-meals{display:grid;gap:12px}
+.diary-meal-card{min-width:0;overflow:visible;border:1px solid var(--line);border-radius:21px;background:var(--panel);box-shadow:0 4px 14px rgba(31,75,48,.035)}
+.diary-meal-head{position:relative;display:flex;min-height:82px;align-items:center;gap:10px;padding:13px 16px}
+.diary-meal-expand{display:flex;min-width:0;flex:1;align-items:center;gap:14px;padding:0;border:0;background:transparent;color:var(--text);text-align:left}
+.diary-meal-icon{display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border-radius:17px;background:#eef6f1;color:var(--accent);font-size:22px;font-weight:750}
+.diary-meal-name{min-width:0;overflow-wrap:anywhere;font-size:17px;font-weight:750;line-height:1.25}
+.diary-meal-actions{position:relative;z-index:2;flex:0 0 auto}
+.diary-meal-menu-toggle{display:grid;width:38px;height:38px;place-items:center;padding:0;border:0;border-radius:50%;background:var(--panel2);color:var(--accent);font-size:25px;font-weight:500;line-height:1}
+.diary-meal-menu-toggle:hover{background:color-mix(in srgb,var(--accent) 15%,var(--panel2))}
+.diary-meal-actions-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:5;display:grid;min-width:132px;gap:3px;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:var(--shadow)}
+.diary-meal-actions-menu[hidden],.diary-meal-content[hidden]{display:none!important}
+.diary-meal-actions-menu button{padding:9px 11px;border:0;border-radius:9px;background:transparent;color:var(--text);font-size:14px;text-align:left}
+.diary-meal-actions-menu button:hover{background:var(--panel2)}
+.diary-meal-chevron{display:grid;width:24px;height:32px;flex:0 0 24px;place-items:center;color:var(--muted);font-size:16px;transition:transform .18s ease}
+.diary-meal-card.is-open .diary-meal-chevron{transform:rotate(180deg)}
+.diary-meal-content{padding:0 17px 14px 78px}
+.diary-meal-food-list{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.diary-meal-food-row{min-width:0;padding:9px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:0;background:transparent}
+.diary-meal-food-row:last-child{border-bottom:0}
+.diary-meal-food-row .plate-food-content{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px}
+.diary-meal-food-row .plate-food-content>div{width:auto!important;min-width:0;flex:1}
+.diary-meal-food-row .plate-food-content strong{display:block;overflow-wrap:anywhere;color:var(--text);font-size:14px;font-weight:550}
+.diary-meal-food-row .plate-food-content small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.diary-meal-food-kcal{flex:0 0 auto;color:var(--text);font-size:13px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.diary-meal-food-row .plate-food-actions{margin-left:8px}
+.diary-meal-empty{padding:11px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:680px){
+ .diary-meals-heading{margin-top:20px;gap:8px}
+ .diary-meals-heading h2{font-size:18px}
+ .diary-organize-meals{min-height:36px;padding:6px 9px;font-size:12px}
+ .plate-meals{gap:11px}
+ .diary-meal-card{border-radius:20px}
+ .diary-meal-head{min-height:76px;padding:12px 13px;gap:7px}
+ .diary-meal-expand{gap:12px}
+ .diary-meal-icon{width:44px;height:44px;flex-basis:44px;border-radius:15px;font-size:20px}
+ .diary-meal-name{font-size:16px}
+ .diary-meal-menu-toggle{width:36px;height:36px;font-size:24px}
+ .diary-meal-content{padding:0 13px 12px 69px}
+ .diary-meal-food-row .plate-food-content strong{font-size:13px}
+ .diary-meal-food-kcal{font-size:12px}
+ .diary-meal-food-row .plate-food-content small{font-size:10px}
+}
+@media(max-width:360px){.diary-meal-head{padding-inline:10px;gap:5px}.diary-meal-expand{gap:9px}.diary-meal-icon{width:40px;height:40px;flex-basis:40px}.diary-meal-content{padding-left:59px}.diary-meal-name{font-size:15px}.diary-organize-meals{padding-inline:7px;font-size:11px}}
+
+/* Correção pontual: percentual sem cápsula escura e cartões iguais à referência. */
+.diary-macro-track>.diary-macro-percent{padding:0;border:0;border-radius:0;background:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.diary-meal-card{overflow:hidden;border-radius:21px}
+.diary-meal-head{display:flex;min-height:66px;align-items:center;gap:8px;padding:11px 14px 8px}
+.diary-meal-main{display:flex;min-width:0;flex:1;align-items:center;gap:12px}
+.diary-meal-icon{display:grid;width:44px;height:44px;flex:0 0 44px;place-items:center;border-radius:15px;background:#eef6f1;color:#283e33}
+.diary-meal-icon svg{display:block;width:23px;height:23px}
+.diary-meal-name{font-size:16px;font-weight:760;line-height:1.2}
+.diary-meal-actions{margin-left:auto}
+.diary-meal-menu-toggle{width:30px;height:30px;background:transparent;color:var(--accent);font-size:22px;font-weight:600}
+.diary-meal-chevron{width:16px;height:24px;flex-basis:16px;font-size:13px}
+.diary-meal-food-list{display:grid;gap:0;margin:0;padding:0 13px 8px 70px;border:0}
+.diary-meal-food-row{min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+.diary-meal-food-row:last-child{border-bottom:0}
+.diary-meal-food-row.plate-food-swipe>.plate-food-content{display:flex;min-height:29px;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);background:var(--panel)}
+.diary-meal-food-row.plate-food-swipe:last-child>.plate-food-content{border-bottom:0}
+.diary-meal-food-row .plate-food-content>div{display:flex;min-width:0;flex:1;align-items:center}
+.diary-meal-food-row .plate-food-content strong{display:block;min-width:0;overflow:hidden;color:#71808c;font-size:13px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.diary-meal-food-row .plate-food-kcal{display:none}
+.diary-meal-food-kcal{flex:0 0 auto;color:var(--text);font-size:13px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.diary-meal-empty{margin:0 13px 10px 70px;padding:4px 2px;border:0;color:var(--muted);font-size:12px}
+.diary-meal-food-row .plate-food-actions{opacity:0;pointer-events:none;transition:opacity .15s ease}
+.diary-meal-food-row:hover .plate-food-actions,.diary-meal-food-row:focus-within .plate-food-actions,.diary-meal-food-row.swipe-open .plate-food-actions{opacity:1;pointer-events:auto}
+@media(max-width:680px){
+ .diary-meal-head{min-height:62px;padding:9px 12px 6px;gap:7px}
+ .diary-meal-main{gap:10px}
+ .diary-meal-icon{width:42px;height:42px;flex-basis:42px;border-radius:14px}
+ .diary-meal-name{font-size:15px}
+ .diary-meal-food-list{padding:0 12px 8px 64px}
+ .diary-meal-food-row.plate-food-swipe>.plate-food-content{min-height:28px;padding:4px 2px}
+ .diary-meal-food-row .plate-food-content strong{font-size:12px}
+ .diary-meal-food-kcal{font-size:12px}
+ .diary-meal-empty{margin-left:64px}
+}
+@media(max-width:360px){
+ .diary-meal-head{padding-inline:10px}
+ .diary-meal-main{gap:8px}
+ .diary-meal-icon{width:38px;height:38px;flex-basis:38px}
+ .diary-meal-food-list{padding-left:56px}
+ .diary-meal-empty{margin-left:56px}
+}
+
+/* Menus e ações dos alimentos não devem ser cortados pelos cartões. */
+.diary-meal-card{position:relative;overflow:visible!important}
+.diary-meal-actions{z-index:12}
+.diary-meal-actions-menu{z-index:30}
+.diary-meal-summary-trigger{min-width:0;padding:0;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.diary-meal-summary-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:680px){
+ .diary-meal-food-row.plate-food-swipe{min-height:42px}
+ .diary-meal-food-row.plate-food-swipe>.plate-food-content{min-height:42px}
+ .diary-meal-food-row .plate-food-actions{min-height:42px}
+ .diary-meal-food-row .plate-food-actions .btn{min-height:34px;padding:4px 6px;font-size:11px}
+}
+
+/* Janela compacta com os valores por alimento e o total da refeição. */
+.diary-nutrition-modal{width:min(820px,100%)}
+.diary-nutrition-modal h2{margin-bottom:14px}
+.diary-nutrition-total{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.diary-nutrition-values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.diary-nutrition-values>div{display:flex;min-width:0;flex-direction:column;gap:2px;padding:8px 9px;border-radius:10px;background:var(--panel2)}
+.diary-nutrition-total .diary-nutrition-values>div{background:var(--panel)}
+.diary-nutrition-values span{color:var(--muted);font-size:11px;line-height:1.2}
+.diary-nutrition-values strong{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.diary-nutrition-values small{color:var(--muted);font-size:10px;font-weight:500}
+.diary-nutrition-foods{display:grid;gap:2px;margin-top:12px}
+.diary-nutrition-food{padding:11px 0;border-bottom:1px solid var(--line)}
+.diary-nutrition-food:last-child{border-bottom:0}
+.diary-nutrition-food-name{display:block;color:var(--text);font-size:14px}
+.diary-nutrition-empty{padding:12px;color:var(--muted);text-align:center}
+@media(max-width:680px){
+ .diary-nutrition-modal{padding:18px 14px}
+ .diary-nutrition-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .diary-nutrition-values>div{padding:7px 8px}
+ .diary-nutrition-values span{font-size:10px}
+ .diary-nutrition-values strong{font-size:13px}
+ .diary-nutrition-food-name{font-size:13px}
+}
