@@ -28,7 +28,7 @@
  };
  const attachDateFilter=(heading,kind,getDate,setDate,onChange)=>{
   if(!heading)return;const existing=heading.nextElementSibling;
-  if(existing?.dataset.trainingDateFilter===kind){existing.querySelector('.training-date-label').textContent=dateLabel(getDate());return}
+  if(existing?.dataset.trainingDateFilter===kind){const label=existing.querySelector('.training-date-label'),text=dateLabel(getDate());if(label&&label.textContent!==text)label.textContent=text;return}
   heading.after(makeDateFilter(kind,getDate,setDate,onChange));
  };
  const filterWorkoutRecords=()=>{
