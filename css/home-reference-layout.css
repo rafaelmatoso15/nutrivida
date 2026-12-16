@@ -261,3 +261,25 @@
   .settings-toggle svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .bottom-nav .nav-icon svg { display: block; width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 }
+
+/* Pequeno aumento do indicador de calorias e mesmo padrão dos alimentos do Diário. */
+@media (max-width: 680px) {
+  body.home-concept-active .home-summary-main { grid-template-columns: 90px minmax(0,1fr); }
+  body.home-concept-active .home-calorie-ring { width: 90px; height: 90px; }
+  body.home-concept-active .home-calorie-ring strong { font-size: 16px; }
+  body.home-concept-active .home-calorie-ring small { font-size: 9px; }
+  body.home-concept-active .home-meal-icon svg { display: block; width: 23px; height: 23px; }
+  body.home-concept-active .home-meal-items { padding: 0 12px 8px 64px; border-top: 1px solid #edf1ee; }
+  body.home-concept-active .home-meal-items .diary-meal-food-row { min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  body.home-concept-active .home-meal-items .diary-meal-food-row.plate-food-swipe > .plate-food-content {
+    display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 4px 2px; border-bottom: 1px solid color-mix(in srgb,var(--line) 55%,transparent); background: var(--panel);
+  }
+  body.home-concept-active .home-meal-items .diary-meal-food-row:last-child > .plate-food-content { border-bottom: 0; }
+  body.home-concept-active .home-meal-items .diary-meal-food-row .plate-food-content > div { display: flex; min-width: 0; flex: 1; align-items: center; }
+  body.home-concept-active .home-meal-items .diary-meal-food-row .plate-food-content strong {
+    display: block; min-width: 0; overflow: hidden; color: #71808c; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap;
+  }
+  body.home-concept-active .home-meal-items .diary-meal-food-kcal { flex: 0 0 auto; color: var(--text); font-size: 12px; font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
+}
+

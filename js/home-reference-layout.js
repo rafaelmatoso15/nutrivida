@@ -29,7 +29,7 @@
     links.forEach(link=>{const page=link.dataset.page;link.classList.remove('home-more-hidden');if(['home','diary','training'].includes(page)){const icon=link.querySelector('.nav-icon');if(icon){icon.innerHTML=svgIcon(page);icon.dataset.homeIcon='1'}}});
     nav.querySelector('.home-more-toggle')?.remove();nav.querySelector('.home-more-menu')?.remove();
   }
-  function mealIcon(name){const n=String(name||'').toLocaleLowerCase('pt-BR');if(n.includes('café')||n.includes('manhã'))return '✳';if(n.includes('almoço'))return '◉';if(n.includes('lanche'))return '◌';if(n.includes('janta')||n.includes('jantar'))return '☾';return '•'}
+  function mealIcon(name){const value=String(name||'').toLocaleLowerCase('pt-BR');const svg=body=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;if(value.includes('café')||value.includes('manhã'))return svg('<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.1M12 19.4v2.1M2.5 12h2.1M19.4 12h2.1M5.28 5.28l1.49 1.49m10.46 10.46 1.49 1.49m0-13.44-1.49 1.49M6.77 17.23l-1.49 1.49"/>');if(value.includes('almoço'))return svg('<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="5.4"/><path d="M3 4v6m-1.5-6v3m3-3v3M3 10v10m17-16v16m0-16c-2 2-2 5 0 6"/>');if(value.includes('lanche'))return svg('<path d="M5 9h12l-1 11H6L5 9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16M7 5h8M9 3h4"/>');if(value.includes('janta')||value.includes('jantar'))return svg('<path d="M19.5 15.3A8.4 8.4 0 0 1 8.7 4.5 8.5 8.5 0 1 0 19.5 15.3Z"/><path d="m17.5 4 .4 1.1L19 5.5l-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4.4-1.1Z"/>');return svg('<circle cx="12" cy="12" r="8.2"/>')}
   function mealTime(name){
     const match=dayLabel().match(/,?\s*(\d{1,2})\s+de\s+([\p{L}]+)/iu);
     const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -47,7 +47,7 @@
     return [...groups.entries()].map(([name,items])=>{
       const total=items.reduce((sum,row)=>sum+parsePt(row.querySelector('.row-main small')?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]),0);
       const time=mealTime(name),summary=`${items.length} ${items.length===1?'alimento':'alimentos'}${time?` · ${time}`:''}`;
-      const foodRows=items.map(row=>row.outerHTML).join('');
+      const foodRows=items.map(row=>{const title=row.querySelector('.row-main strong')?.cloneNode(true);title?.querySelector('.pill')?.remove();const foodName=title?.textContent.trim()||'Alimento';const kcalText=row.querySelector('.row-main small')?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]||'0 kcal';return `<div class="diary-meal-food-row plate-food-swipe"><div class="plate-food-content"><div><strong>${escapeHtml(foodName)}</strong></div><b class="diary-meal-food-kcal">${formatNumber(parsePt(kcalText))} kcal</b></div></div>`}).join('');
       return `<details class="home-meal-card"><summary><span class="home-meal-icon" aria-hidden="true">${mealIcon(name)}</span><span class="home-meal-copy"><strong>${escapeHtml(name)}</strong><small>${summary}</small></span><b class="home-meal-kcal">${formatNumber(total)} kcal</b><span class="home-meal-chevron" aria-hidden="true">⌄</span></summary><div class="home-meal-items">${foodRows}</div></details>`;
     }).join('');
   }
