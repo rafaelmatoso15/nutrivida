@@ -1,0 +1,32 @@
+/* Abas principais da tela Treinos — desenho claro, arredondado e responsivo. */
+#view .nv-training-tabs-layout{width:100%;min-width:0}
+#view .nv-training-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:4px;margin:8px 0 18px;padding:5px;border-radius:26px;background:#edf3ef}
+#view .nv-training-tab{display:flex;align-items:center;justify-content:center;min-width:0;min-height:54px;padding:9px 8px;border:0;border-radius:22px;background:transparent;color:#66756e;font:inherit;font-weight:650;line-height:1.15;text-align:center;cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+#view .nv-training-tab[aria-selected="true"]{background:#fff;color:#248977;box-shadow:0 3px 10px rgba(44,91,70,.12)}
+#view .nv-training-tab:focus-visible{outline:3px solid rgba(36,137,119,.35);outline-offset:2px}
+#view .nv-training-panel{min-width:0}
+#view .nv-training-panel[hidden]{display:none!important}
+#view .nv-training-panel>.section-head:first-child{margin-top:0}
+/* No celular, a regra antiga escondia o bloco inteiro da progressão; dentro da aba ele deve ficar visível. */
+#view .nv-training-panel[data-training-panel="progress"] .training-progress-inline{display:block!important}
+#view .training-cardio-records-heading{margin-top:18px}
+#view .training-cardio-entry .row-main{min-width:0}
+#view .training-cardio-entry .row-main strong,#view .training-cardio-entry .row-main small{overflow-wrap:anywhere}
+#view .training-cardio-entry .row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#modal-root .training-cardio-editor{width:min(540px,100%);padding:20px}
+#modal-root .training-cardio-editor h2{margin:0 0 14px}
+#modal-root .training-cardio-editor .form-actions{margin-top:14px}
+@media(max-width:680px){
+ #view .nv-training-tabs{gap:3px;margin:6px 0 14px;padding:4px;border-radius:22px}
+ #view .nv-training-tab{min-height:50px;padding:7px 4px;border-radius:19px;font-size:clamp(12px,3.25vw,14px)}
+ #modal-root .training-cardio-editor{padding:14px}
+ #view .training-cardio-entry .row-actions{justify-content:flex-start}
+}
+
+/* Seletor diário de data no histórico de treinos e nos registros de cardio. */
+#view .training-date-filter{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;min-height:50px;margin:8px 0 12px;padding:5px 10px;border:1px solid #dbe9e0;border-radius:22px;background:var(--panel,#fff);box-shadow:0 2px 8px rgba(44,91,70,.06)}
+#view .training-date-label{flex:1;min-width:0;color:var(--text);font-size:14px;font-weight:750;line-height:1.25;text-align:center;text-transform:capitalize}
+#view .training-date-step{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:#178c78;font:inherit;font-size:27px;font-weight:700;line-height:1;cursor:pointer}
+#view .training-date-step:focus-visible{outline:3px solid rgba(36,137,119,.32);outline-offset:2px}
+#view .training-date-step:active{background:rgba(36,137,119,.1)}
+@media(max-width:680px){#view .training-date-filter{min-height:48px;margin:7px 0 10px;padding:4px 8px;border-radius:20px}#view .training-date-label{font-size:13px}#view .training-date-step{flex-basis:32px;width:32px;height:32px;font-size:25px}}

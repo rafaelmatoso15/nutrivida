@@ -1,0 +1,26 @@
+/* Seletor de ícone de refeição e ajustes do resumo do dia. */
+.meal-icon-picker{width:min(430px,calc(100vw - 28px));padding:22px}
+.meal-icon-picker h2{margin:0 0 8px;font-size:20px}
+.meal-icon-picker>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.meal-icon-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meal-icon-choice{display:flex;min-width:0;min-height:90px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.meal-icon-choice img{display:block;width:48px;height:44px;object-fit:contain}
+.meal-icon-choice.is-selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+.diary-meal-icon img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.home-meal-icon img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.diary-meal-icon:has(img),.home-meal-icon:has(img){padding:0;background:transparent}
+@media(max-width:680px){
+ .meal-icon-picker{padding:18px 14px}
+ .meal-icon-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .meal-icon-choice{min-height:82px;padding:6px;font-size:12px}
+ .meal-icon-choice img{width:42px;height:39px}
+ body.home-concept-active .home-summary-main{grid-template-columns:100px minmax(0,1fr)}
+ body.home-concept-active .home-calorie-ring{width:100px;height:100px}
+ body.home-concept-active .home-calorie-ring strong{font-size:18px}
+ body.home-concept-active .home-calorie-ring small{font-size:10px}
+ body.home-concept-active .home-goal-control{position:relative;cursor:pointer;padding:4px 2px;border:0;background:transparent;-webkit-tap-highlight-color:transparent}
+ body.home-concept-active .home-goal-control::after{content:none!important;display:none!important}
+ body.home-concept-active .home-goal-control .info-button{display:none!important}
+ body.home-concept-active .home-goal-control .info-wrap{position:static}
+ body.home-concept-active .home-goal-control .info-popover{top:calc(100% + 4px)!important;right:0!important;left:auto!important;width:max-content;max-width:min(230px,calc(100vw - 36px));font-size:12px;z-index:20}
+}
