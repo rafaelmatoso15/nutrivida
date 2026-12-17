@@ -175,6 +175,9 @@
   .nv-food-recipe-card.swipe-open>.training-swipe-content{transform:translateX(-142px)}
 }
 
+/* Pequeno espaço entre Exportar CSV e os filtros de período no Dashboard. */
+.dashboard-export-actions{margin-bottom:12px}
+
 /* Espaçamento compacto: impede que as linhas da lista se estiquem para preencher o modal. */
 #modal-root .modal:has(#plate-meals-form) #plate-meal-config-list{
   flex:0 1 auto;

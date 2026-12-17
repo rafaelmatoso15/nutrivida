@@ -6,6 +6,7 @@
  let waterStorage=null,waterCard=null,activeWaterRows=[];
  let waterTarget=0,targetLoading=false;
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value};
  const waterRows=()=>waterStorage?[...waterStorage.querySelectorAll(':scope > .row-card')]:[];
  const readWaterTarget=async()=>{
   if(waterTarget||targetLoading||!window.NVDB?.ready)return;
@@ -27,35 +28,55 @@
   if(!waterCard?.isConnected)return;
   const total=totalWater(),target=waterTarget||2500,pct=Math.min(100,Math.max(0,target?total/target*100:0));
   const current=waterCard.querySelector('[data-water-current]'),goal=waterCard.querySelector('[data-water-goal]'),bar=waterCard.querySelector('[data-water-progress]');
-  if(current)current.textContent=`${new Intl.NumberFormat('pt-BR').format(total)} ml`;
-  if(goal)goal.textContent=`Meta ${new Intl.NumberFormat('pt-BR').format(target)} ml`;
+  setText(current,`${new Intl.NumberFormat('pt-BR').format(total)} ml`);
+  setText(goal,`Meta ${new Intl.NumberFormat('pt-BR').format(target)} ml`);
   if(bar)bar.style.width=`${pct}%`;
+ };
+ const waterRowId=row=>row.querySelector('[data-delete="water"],[data-edit="water"]')?.dataset.id||'';
+ const makeWaterLogCopy=row=>{
+  const copy=row.cloneNode(true),id=waterRowId(row),main=copy.querySelector('.row-main');
+  copy.dataset.waterLogId=id;
+  if(main){const amount=document.createElement('strong');amount.className='diary-water-log-amount';amount.textContent=`${new Intl.NumberFormat('pt-BR').format(amountOf(row))} ml`;main.replaceChildren(amount)}
+  copy.querySelectorAll('[data-edit],[data-delete]').forEach(button=>button.addEventListener('click',event=>{
+   event.preventDefault();event.stopPropagation();
+   const attribute=button.hasAttribute('data-edit')?'data-edit':'data-delete',store=button.getAttribute(attribute),recordId=button.dataset.id;
+   const original=waterStorage?.querySelector(`[${attribute}="${CSS.escape(store)}"][data-id="${CSS.escape(recordId)}"]`);
+   original?.click();
+  }));
+  return copy;
+ };
+ const syncWaterLogDialog=()=>{
+  const dialog=modalRoot.querySelector('.diary-water-logs-modal');if(!dialog)return;
+  const list=dialog.querySelector('.diary-water-records'),sources=waterRows(),wanted=new Set(sources.map(waterRowId).filter(Boolean));
+  list.querySelectorAll(':scope > .row-card[data-water-log-id]').forEach(copy=>{if(!wanted.has(copy.dataset.waterLogId))copy.remove()});
+  sources.forEach(row=>{
+   const id=waterRowId(row);if(!id)return;
+   let copy=[...list.querySelectorAll(':scope > .row-card[data-water-log-id]')].find(item=>item.dataset.waterLogId===id);
+   if(!copy){copy=makeWaterLogCopy(row);list.append(copy);return}
+   const amount=copy.querySelector('.diary-water-log-amount'),next=`${new Intl.NumberFormat('pt-BR').format(amountOf(row))} ml`;
+   if(amount&&amount.textContent!==next)amount.textContent=next;
+  });
+  const empty=list.querySelector(':scope > .empty');
+  if(!wanted.size&&!empty)list.innerHTML='<div class="empty">Nenhum lançamento de água neste dia.</div>';
+  else if(wanted.size&&empty)empty.remove();
+  const total=dialog.querySelector('.diary-water-modal-total strong');setText(total,`${new Intl.NumberFormat('pt-BR').format(totalWater())} ml`);
+  updateWaterCard();
  };
  const closeWaterLogs=()=>{
   const dialog=modalRoot.querySelector('.diary-water-logs-modal');
-  if(!dialog)return;
-  activeWaterRows=[];dialog.closest('.modal-backdrop')?.remove();
+  if(dialog)dialog.closest('.modal-backdrop')?.remove();
  };
  const openWaterLogs=()=>{
   if(modalRoot.querySelector('.modal-backdrop'))return;
-  const rows=waterRows();activeWaterRows=[];
+  activeWaterRows=[];
   const backdrop=document.createElement('div');backdrop.className='modal-backdrop diary-water-backdrop';
   const modal=document.createElement('section');modal.className='modal diary-water-logs-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','diary-water-logs-title');
-  modal.innerHTML=`<div class="diary-water-modal-heading"><div><h2 id="diary-water-logs-title">Lançamentos de água</h2><small>${escapeHtml(view.querySelector('#diary-date')?.value?new Date(view.querySelector('#diary-date').value+'T12:00:00').toLocaleDateString('pt-BR'): '')}</small></div><button type="button" class="diary-water-close" aria-label="Fechar">×</button></div><div class="diary-water-records"></div><div class="diary-water-modal-total"><span>Total do dia</span><strong>${new Intl.NumberFormat('pt-BR').format(totalWater())} ml</strong></div>`;
-  const list=modal.querySelector('.diary-water-records');
-  if(rows.length)rows.forEach(row=>{
-   const copy=row.cloneNode(true);list.append(copy);
-   copy.querySelectorAll('[data-edit],[data-delete]').forEach(button=>button.addEventListener('click',event=>{
-    event.preventDefault();event.stopPropagation();
-    const attribute=button.hasAttribute('data-edit')?'data-edit':'data-delete',store=button.getAttribute(attribute),id=button.dataset.id;
-    const original=waterStorage?.querySelector(`[${attribute}="${CSS.escape(store)}"][data-id="${CSS.escape(id)}"]`);
-    original?.click();
-   }));
-  });
-  else list.innerHTML='<div class="empty">Nenhum lançamento de água neste dia.</div>';
-  modal.querySelector('.diary-water-close').onclick=closeWaterLogs;
+  const dateInput=view.querySelector('#diary-date, #plate-date'),dateValue=dateInput?.value||'';
+  const displayDate=dateValue?new Date(dateValue+'T12:00:00').toLocaleDateString('pt-BR'):view.querySelector('.diary-date-center span')?.textContent||'';
+  modal.innerHTML=`<div class="diary-water-modal-heading"><div><h2 id="diary-water-logs-title">Lançamentos de água</h2><small>${escapeHtml(displayDate)}</small></div></div><div class="diary-water-records"></div><div class="diary-water-modal-total"><span>Total do dia</span><strong>${new Intl.NumberFormat('pt-BR').format(totalWater())} ml</strong></div><div class="form-actions"><button type="button" class="btn secondary" data-water-logs-close>Fechar</button></div>`;
   backdrop.append(modal);modalRoot.append(backdrop);
-  updateWaterCard();
+  modal.querySelector('[data-water-logs-close]').onclick=closeWaterLogs;
+  syncWaterLogDialog();
  };
  const setupWaterCard=()=>{
   const heading=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Água');
@@ -119,8 +140,10 @@
    activeWaterRows.forEach(row=>{if(waterStorage?.isConnected&&row.isConnected)waterStorage.append(row)});
    activeWaterRows=[];
   }
-  setupWaterCard();setupHistoryWorkouts();
+  setupWaterCard();setupHistoryWorkouts();syncWaterLogDialog();
  });
- observer.observe(view,{childList:true,subtree:true});observer.observe(modalRoot,{childList:true,subtree:true});
+ // Observa apenas o conteúdo do Diário: observar também o modal fazia com que
+ // as cópias e totais inseridos por syncWaterLogDialog reativassem a própria rotina.
+ observer.observe(view,{childList:true,subtree:true});
  setupWaterCard();setupHistoryWorkouts();
 })();

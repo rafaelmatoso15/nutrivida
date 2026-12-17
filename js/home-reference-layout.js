@@ -93,9 +93,9 @@
     if(macros){macros.classList.add('home-concept-macros');macrosCard.append(macros)}
     if(info){info.classList.add('home-goal-info');layout.querySelector('.home-goal-control').append(info)}
     const shortcutList=layout.querySelector('.home-shortcuts');
-    decorateAction(actions.find(button=>button.dataset.action==='add-entry'),'＋','Registrar alimento','Busque ou adicione um item','home-food-shortcut');
-    decorateAction(actions.find(button=>button.dataset.action==='add-cardio'),'◴','Registrar cardio','Adicione uma atividade','home-cardio-shortcut');
-    decorateAction(actions.find(button=>button.dataset.action==='add-weight'),'⚖','Registrar peso','Acompanhe seu progresso','home-weight-shortcut');
+    decorateAction(actions.find(button=>button.dataset.action==='add-entry'),'＋','Alimento','Busque ou adicione um item','home-food-shortcut');
+    decorateAction(actions.find(button=>button.dataset.action==='add-cardio'),'◴','Cardio','Adicione uma atividade','home-cardio-shortcut');
+    decorateAction(actions.find(button=>button.dataset.action==='add-weight'),'⚖','Peso','Acompanhe seu progresso','home-weight-shortcut');
     actions.forEach(button=>shortcutList.append(button));
     if(waterCard){waterCard.classList.add('home-water-card');layout.querySelector('.home-water-slot').append(waterCard)}
     const oldChildren=[...view.children];view.prepend(layout);oldChildren.forEach(child=>{if(child!==layout)child.hidden=true});

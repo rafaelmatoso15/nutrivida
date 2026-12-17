@@ -15,10 +15,10 @@
 .diary-water-logs-modal{width:min(480px,100%);max-height:min(76dvh,650px);display:flex;flex-direction:column;gap:12px;padding:17px}
 .diary-water-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .diary-water-modal-heading h2{margin:0;font-size:18px}
-.diary-water-modal-heading small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
-.diary-water-close{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--panel2);color:var(--text);font-size:24px;line-height:1}
+.diary-water-modal-heading small{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:650}
 .diary-water-records{display:grid;gap:8px;min-height:0;overflow:auto;overscroll-behavior:contain}
 .diary-water-records>.row-card{flex-shrink:0}
+.diary-water-records .diary-water-log-amount{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 .diary-water-modal-total{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
 .diary-water-modal-total span{color:var(--muted)}
 .diary-water-modal-total strong{font-variant-numeric:tabular-nums}
@@ -59,3 +59,18 @@
 #modal-root #workout-session-form .session-last{display:none!important}
 #modal-root #workout-session-form .section-head:has(#session-add-exercise)+.source-note{display:none!important}
 @media(max-width:680px){#modal-root .modal:has(#workout-session-form .workout-name-field){padding: max(14px,env(safe-area-inset-top)) 12px calc(100px + env(safe-area-inset-bottom))}}
+
+/* Na tela Início, destaca o registro personalizado e mantém + 200 ml como ação secundária. */
+.home-water-card .actions [data-quick-water="200"]{background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+.home-water-card .actions [data-action="add-water"]{background:var(--accent)!important;color:#fff!important;border:0!important}
+
+/* A janela de água usa o próprio fluxo do modal: sem área vazia reservada ao rodapé fixo. */
+#modal-root .diary-water-logs-modal{gap:8px;padding-bottom:17px!important}
+#modal-root .modal-backdrop:last-child .diary-water-logs-modal .form-actions{
+ position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+ width:100%;max-width:none;margin:0;padding:0;overflow:visible;
+ border:0;border-radius:0;background:transparent;box-shadow:none
+}
+#modal-root .modal-backdrop:last-child .diary-water-logs-modal .form-actions>[data-water-logs-close]{
+ background:var(--accent)!important;color:#fff!important;border:0!important
+}
