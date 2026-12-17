@@ -30,3 +30,21 @@
 #view .training-date-step:focus-visible{outline:3px solid rgba(36,137,119,.32);outline-offset:2px}
 #view .training-date-step:active{background:rgba(36,137,119,.1)}
 @media(max-width:680px){#view .training-date-filter{min-height:48px;margin:7px 0 10px;padding:4px 8px;border-radius:20px}#view .training-date-label{font-size:13px}#view .training-date-step{flex-basis:32px;width:32px;height:32px;font-size:25px}}
+#view .training-date-control{position:relative;display:grid;place-items:center;flex:1 1 auto;align-self:stretch;min-width:0;cursor:pointer}
+#view .training-date-picker{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#view .training-date-control:focus-within{outline:2px solid rgba(36,137,119,.32);outline-offset:2px;border-radius:10px}
+
+/* Ajustes pedidos na aba Minhas fichas e na navegação principal. */
+#view .section-head:has([data-action="add-plan"])>h2{display:none}
+#view .section-head:has([data-action="add-plan"]){display:block;width:100%}
+#view .section-head:has([data-action="add-plan"]) .actions{display:block;width:100%}
+#view .section-head:has([data-action="add-plan"]) [data-action="add-plan"]{display:block;width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:13px;background:#21865f;color:#fff;font-size:11px;font-weight:750;line-height:1.2;text-align:center;white-space:nowrap;box-shadow:0 5px 14px rgba(33,134,95,.16)}
+@media(max-width:680px){
+ .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .bottom-nav .nav-link{min-height:52px;font-size:10px}
+ .bottom-nav .nav-icon{font-size:24px}
+ body.home-concept-active .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.home-concept-active .bottom-nav .nav-link{min-height:52px;font-size:10px}
+ body.home-concept-active .bottom-nav .nav-icon,
+ body.home-concept-active .bottom-nav .nav-icon svg{width:24px;height:24px;font-size:24px}
+}

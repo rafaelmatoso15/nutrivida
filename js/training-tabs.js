@@ -12,6 +12,7 @@
  let workoutDate=todayISO(),cardioDate=todayISO();
  let active=valid.has(localStorage.getItem(storageKey))?localStorage.getItem(storageKey):'plans';
  let setupQueued=false;
+ let cardioRenderVersion=0;
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const fmt=value=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(Number(value)||0);
  const dateBR=value=>{if(!value)return '';const d=new Date(`${value}T12:00:00`);return Number.isNaN(d.getTime())?value:d.toLocaleDateString('pt-BR')};
@@ -19,12 +20,16 @@
  const makeDateFilter=(kind,getDate,setDate,onChange)=>{
   const bar=document.createElement('div');bar.className='training-date-filter';bar.dataset.trainingDateFilter=kind;
   const previous=document.createElement('button');previous.type='button';previous.className='training-date-step';previous.setAttribute('aria-label','Dia anterior');previous.textContent='‹';
+  const dateControl=document.createElement('label');dateControl.className='training-date-control';
   const label=document.createElement('span');label.className='training-date-label';label.setAttribute('aria-live','polite');
+  const picker=document.createElement('input');picker.type='date';picker.className='training-date-picker';picker.setAttribute('aria-label','Escolher data');
   const next=document.createElement('button');next.type='button';next.className='training-date-step';next.setAttribute('aria-label','Dia seguinte');next.textContent='›';
-  const update=()=>{label.textContent=dateLabel(getDate())};
-  previous.onclick=()=>{setDate(shiftDate(getDate(),-1));update();onChange()};
-  next.onclick=()=>{setDate(shiftDate(getDate(),1));update();onChange()};
-  bar.append(previous,label,next);update();return bar;
+  const update=()=>{const value=getDate();label.textContent=dateLabel(value);picker.value=value};
+  const choose=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;setDate(value);update();onChange()};
+  previous.onclick=()=>{choose(shiftDate(getDate(),-1))};
+  next.onclick=()=>{choose(shiftDate(getDate(),1))};
+  picker.onchange=()=>choose(picker.value);
+  dateControl.append(label,picker);bar.append(previous,dateControl,next);update();return bar;
  };
  const attachDateFilter=(heading,kind,getDate,setDate,onChange)=>{
   if(!heading)return;const existing=heading.nextElementSibling;
@@ -49,26 +54,33 @@
   backdrop.querySelector('form').onsubmit=async event=>{event.preventDefault();const values=Object.fromEntries(new FormData(event.currentTarget));try{await window.NVDB.put('cardio',{...record,name:values.name.trim(),date:values.date,minutes:Number(values.minutes)||0,distance:Number(values.distance)||0,intensity:values.intensity||'moderada',kcal:Number(values.kcal)||0});backdrop.remove();await renderCardios();window.dispatchEvent(new CustomEvent('nv-training-cardio-updated'))}catch(error){window.alert(error?.message||'Não foi possível salvar o registro de cardio.')}};
  };
  const renderCardios=async()=>{
+  const renderVersion=++cardioRenderVersion;
   const target=view.querySelector('[data-cardio-records]');if(!target)return;
   if(!window.NVDB?.ready){if(target.innerHTML)target.innerHTML='';return}
   try{
    const records=await window.NVDB.all('cardio');
-   if(!target.isConnected)return;
+   if(renderVersion!==cardioRenderVersion||!target.isConnected||target!==view.querySelector('[data-cardio-records]'))return;
    records.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
    const dailyRecords=records.filter(record=>String(record.date||'')===cardioDate);
    if(!dailyRecords.length){const empty='<div class="empty">Nenhum cardio registrado nesta data.</div>';if(target.innerHTML!==empty)target.innerHTML=empty;return}
-   const markup=`<div class="list">${dailyRecords.map(record=>`<div class="row-card training-cardio-entry" data-cardio-date="${escapeHtml(record.date||'')}"><div class="row-main"><strong>${escapeHtml(record.name||'Cardio')}</strong><small>${dateBR(record.date)} · ${fmt(record.minutes)} min${Number(record.distance)>0?` · ${fmt(record.distance)} km`:''} · ${fmt(record.kcal)} kcal${record.intensity?` · ${escapeHtml(record.intensity)}`:''}</small></div><div class="row-actions"><button type="button" class="btn secondary small" data-cardio-edit="${escapeHtml(record.id)}">Editar</button><button type="button" class="btn danger small" data-cardio-delete="${escapeHtml(record.id)}">Excluir</button></div></div>`).join('')}</div>`;
+   const markup=`<div class="list">${dailyRecords.map(record=>`<div class="row-card training-cardio-entry" data-cardio-date="${escapeHtml(record.date||'')}" data-cardio-swipe><div class="training-cardio-content"><div class="row-main" data-cardio-name="${escapeHtml(record.name||'Cardio')}"><strong>${escapeHtml(record.name||'Cardio')}</strong><small>${dateBR(record.date)} · ${fmt(record.minutes)} min${Number(record.distance)>0?` · ${fmt(record.distance)} km`:''} · ${fmt(record.kcal)} kcal${record.intensity?` · ${escapeHtml(record.intensity)}`:''}</small></div></div><div class="row-actions training-cardio-actions"><button type="button" class="btn secondary small" data-cardio-edit="${escapeHtml(record.id)}">Editar</button><button type="button" class="btn danger small" data-cardio-delete="${escapeHtml(record.id)}">Excluir</button></div></div>`).join('')}</div>`;
    if(target.innerHTML!==markup)target.innerHTML=markup;
    target.querySelectorAll('[data-cardio-edit]').forEach(button=>button.onclick=()=>{const record=records.find(item=>String(item.id)===button.dataset.cardioEdit);if(record)openEditor(record)});
    target.querySelectorAll('[data-cardio-delete]').forEach(button=>button.onclick=async()=>{const record=records.find(item=>String(item.id)===button.dataset.cardioDelete);if(!record||!window.confirm(`Excluir o registro de ${record.name||'cardio'}?`))return;try{await window.NVDB.remove('cardio',record.id);await renderCardios();window.dispatchEvent(new CustomEvent('nv-training-cardio-updated'))}catch(error){window.alert(error?.message||'Não foi possível excluir o registro de cardio.')}});
+   target.querySelectorAll('[data-cardio-swipe]').forEach(card=>{
+    let start=null;
+    card.onpointerdown=event=>{if(event.pointerType==='mouse')return;start={x:event.clientX,y:event.clientY}};
+    card.onpointerup=event=>{if(!start)return;const dx=event.clientX-start.x,dy=event.clientY-start.y;start=null;if(Math.abs(dx)<40||Math.abs(dx)<=Math.abs(dy))return;target.querySelectorAll('[data-cardio-swipe].swipe-open').forEach(other=>{if(other!==card)other.classList.remove('swipe-open')});card.classList.toggle('swipe-open',dx<0)};
+    card.onpointercancel=()=>{start=null};
+    card.onclick=event=>{if(card.classList.contains('swipe-open')&&!event.target.closest('.training-cardio-actions'))card.classList.remove('swipe-open')};
+   });
   }catch(error){const message='<div class="empty">Não foi possível carregar os cardios registrados.</div>';if(target.innerHTML!==message)target.innerHTML=message}
  };
  const setup=()=>{
   if(!view.querySelector('.training-progress-inline'))return;
   const muscleHead=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Musculação');
-  const cardioHead=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Cardio');
   const progress=view.querySelector('.training-progress-inline');
-  const cardioCard=view.querySelector('.cardio-training-card');
+  const cardioActions=view.querySelector('.training-cardio-actions');
   const activeWorkout=view.querySelector('.active-workout-panel');
   const historyHead=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Histórico de treinos');
   const historyList=historyHead?.nextElementSibling?.dataset.trainingDateFilter==='workouts'?historyHead.nextElementSibling.nextElementSibling:historyHead?.nextElementSibling;
@@ -92,10 +104,9 @@
   if(planCard&&planCard!==progress&&panels.plans&&planCard.parentElement!==panels.plans)panels.plans.append(planCard);
   if(historyHead&&panels.plans&&historyHead.parentElement!==panels.plans){panels.plans.append(historyHead);if(historyList)panels.plans.append(historyList)}
   if(progress&&panels.progress&&progress.parentElement!==panels.progress)panels.progress.append(progress);
-  if(cardioHead&&panels.cardio&&cardioHead.parentElement!==panels.cardio)panels.cardio.append(cardioHead);
-  if(cardioCard&&panels.cardio&&cardioCard.parentElement!==panels.cardio)panels.cardio.append(cardioCard);
+  if(cardioActions&&panels.cardio&&cardioActions.parentElement!==panels.cardio)panels.cardio.append(cardioActions);
   let recordsBox=panels.cardio?.querySelector('[data-cardio-records]');
-  if(!recordsBox&&panels.cardio){recordsBox=document.createElement('div');recordsBox.className='training-cardio-records';recordsBox.dataset.cardioRecords='';const heading=document.createElement('div');heading.className='section-head training-cardio-records-heading';heading.innerHTML='<h2>Cardios registrados</h2>';panels.cardio.append(heading,recordsBox)}
+  if(!recordsBox&&panels.cardio){recordsBox=document.createElement('div');recordsBox.className='training-cardio-records';recordsBox.dataset.cardioRecords='';const heading=document.createElement('div');heading.className='section-head training-cardio-records-heading';heading.innerHTML='<h2>Histórico de cardios</h2>';panels.cardio.append(heading,recordsBox)}
   attachDateFilter(historyHead,'workouts',()=>workoutDate,value=>{workoutDate=value},filterWorkoutRecords);
   const cardioRecordsHead=panels.cardio?.querySelector('.training-cardio-records-heading');
   attachDateFilter(cardioRecordsHead,'cardios',()=>cardioDate,value=>{cardioDate=value},()=>void renderCardios());
@@ -106,7 +117,7 @@
  };
  const targetIsCurrent=()=>!!view.querySelector(':scope > .nv-training-tabs-layout .nv-training-panel[data-training-panel="plans"] .section-head h2');
  const queueSetup=()=>{if(setupQueued)return;setupQueued=true;requestAnimationFrame(()=>{setupQueued=false;const layout=view.querySelector('.nv-training-tabs-layout');if(!layout)return;const plansPanel=layout.querySelector('[data-training-panel="plans"]'),muscleHead=[...view.querySelectorAll('.section-head h2')].find(node=>node.textContent.trim()==='Musculação')?.closest('.section-head'),row=view.querySelector('.training-start-row');if(row&&muscleHead&&row.parentElement!==plansPanel)plansPanel?.insertBefore(row,muscleHead);if(muscleHead&&muscleHead.parentElement!==plansPanel)plansPanel?.append(muscleHead);const planCard=muscleHead?.nextElementSibling;if(planCard&&planCard.parentElement!==plansPanel)plansPanel?.append(planCard);const historyHead=[...view.querySelectorAll('.section-head')].find(node=>node.querySelector('h2')?.textContent.trim()==='Histórico de treinos'),historyList=historyHead?.nextElementSibling?.dataset.trainingDateFilter==='workouts'?historyHead.nextElementSibling.nextElementSibling:historyHead?.nextElementSibling;if(historyHead&&historyHead.parentElement!==plansPanel){plansPanel?.append(historyHead);if(historyList)plansPanel?.append(historyList)}selectTab(active)})};
- new MutationObserver(()=>{if(view.querySelector('.training-progress-inline'))setup()}).observe(view,{childList:true,subtree:true});
+ new MutationObserver(()=>{if(view.querySelector('.training-progress-inline'))setup()}).observe(view,{childList:true,subtree:false});
  window.addEventListener('nv-data-changed',event=>{if(event.detail?.store==='cardio')void renderCardios()});
  window.addEventListener('nv-training-cardio-updated',()=>void renderCardios());
  setup();

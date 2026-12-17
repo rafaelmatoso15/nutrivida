@@ -44,10 +44,27 @@
     const groups=new Map();
     rows.forEach(row=>{const meal=row.querySelector('.pill')?.textContent.trim()||'Refeição';if(!groups.has(meal))groups.set(meal,[]);groups.get(meal).push(row)});
     if(!groups.size)return '<div class="home-empty-meals">Ainda não há lançamentos para este dia.</div>';
+    const normalize=value=>String(value||'').trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const cache=window.NVDB?.cache||{};
+    const mealSettings=(cache.settings||[]).find(item=>item.id==='meal-settings')?.meals||[];
+    const mealName=entry=>entry.mealName||entry.meal||mealSettings.find(item=>String(item.id)===String(entry.mealId))?.name||'Diário';
+    const today=window.NV?.today?.()||(()=>{const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`})();
+    const portions=new Map();
+    [...(cache.mealLogs||[]),...(cache.entries||[])].filter(entry=>entry.date===today).forEach(entry=>{
+      const key=`${normalize(mealName(entry))}\u001f${normalize(entry.name||entry.description)}`;
+      if(!portions.has(key))portions.set(key,[]);
+      portions.get(key).push(entry);
+    });
+    const portionText=entry=>{
+      if(entry?.quantity===undefined||entry?.quantity===null||entry.quantity==='')return '';
+      const quantity=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(parsePt(entry.quantity));
+      const unit=String(entry.unit||'g').trim();
+      return /^(g|ml)$/i.test(unit)?`${quantity}${unit}`:`${quantity} ${unit}`;
+    };
     return [...groups.entries()].map(([name,items])=>{
       const total=items.reduce((sum,row)=>sum+parsePt(row.querySelector('.row-main small')?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]),0);
       const time=mealTime(name),summary=`${items.length} ${items.length===1?'alimento':'alimentos'}${time?` · ${time}`:''}`;
-      const foodRows=items.map(row=>{const title=row.querySelector('.row-main strong')?.cloneNode(true);title?.querySelector('.pill')?.remove();const foodName=title?.textContent.trim()||'Alimento';const kcalText=row.querySelector('.row-main small')?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]||'0 kcal';return `<div class="diary-meal-food-row plate-food-swipe"><div class="plate-food-content"><div><strong>${escapeHtml(foodName)}</strong></div><b class="diary-meal-food-kcal">${formatNumber(parsePt(kcalText))} kcal</b></div></div>`}).join('');
+      const foodRows=items.map(row=>{const title=row.querySelector('.row-main strong')?.cloneNode(true);title?.querySelector('.pill')?.remove();const foodName=title?.textContent.trim()||'Alimento';const kcalText=row.querySelector('.row-main small')?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]||'0 kcal';const key=`${normalize(name)}\u001f${normalize(foodName)}`,record=portions.get(key)?.shift(),amount=portionText(record);return `<div class="diary-meal-food-row plate-food-swipe"><div class="plate-food-content">${amount?`<span class="diary-meal-food-amount">${escapeHtml(amount)}</span>`:''}<div><strong>${escapeHtml(foodName)}</strong></div><b class="diary-meal-food-kcal">${formatNumber(parsePt(kcalText))} kcal</b></div></div>`}).join('');
       return `<details class="home-meal-card"><summary><span class="home-meal-icon" aria-hidden="true">${mealIcon(name)}</span><span class="home-meal-copy"><strong>${escapeHtml(name)}</strong><small>${summary}</small></span><b class="home-meal-kcal">${formatNumber(total)} kcal</b><span class="home-meal-chevron" aria-hidden="true">⌄</span></summary><div class="home-meal-items">${foodRows}</div></details>`;
     }).join('');
   }

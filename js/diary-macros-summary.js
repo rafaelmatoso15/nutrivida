@@ -62,7 +62,9 @@
         foodList.querySelectorAll('.plate-food').forEach(row=>{
           const detail=row.querySelector('.plate-food-content small, .plate-food small');
           const calories=parsePt(detail?.textContent.match(/[\d.,]+\s*kcal/i)?.[0]||'');
+          const portion=(detail?.textContent.split('·')[0]||'').trim().replace(/^([\d.,]+)\s+(g|ml)$/i,'$1$2');
           const content=row.querySelector('.plate-food-content')||row;
+          if(portion){const amount=doc.createElement('span');amount.className='diary-meal-food-amount';amount.textContent=portion;content.prepend(amount)}
           const kcal=doc.createElement('b');kcal.className='diary-meal-food-kcal';kcal.textContent=`${fmt(calories)} kcal`;content.append(kcal);
           detail?.remove();
           row.classList.add('diary-meal-food-row');

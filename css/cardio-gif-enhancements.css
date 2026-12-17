@@ -6,3 +6,18 @@
 #modal-root .exercise-gif-modal .exercise-gif-viewer{width:100%;justify-items:center}
 #modal-root .exercise-gif-modal .exercise-gif-viewer-frame{justify-self:center;margin-inline:auto}
 #modal-root .exercise-gif-modal .exercise-gif-viewer .form-actions{justify-content:center;width:100%}
+
+/* Cardios registrados: ações reveladas ao deslizar para a esquerda no celular. */
+.training-cardio-entry{min-width:0}
+.training-cardio-content{display:flex;align-items:center;flex:1 1 auto;min-width:0}
+.training-cardio-content>.row-main{flex:1 1 auto;min-width:0}
+.training-cardio-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.training-cardio-entry .cardio-gif-trigger{flex:0 0 auto}
+@media(max-width:680px){
+ .training-cardio-entry{position:relative;overflow:hidden;padding:0!important;touch-action:pan-y}
+ .training-cardio-entry>.training-cardio-content{position:relative;z-index:1;display:flex;align-items:center;flex:0 0 100%;width:100%;min-width:100%;padding:10px;background:var(--panel);transition:transform .2s ease;will-change:transform}
+ .training-cardio-entry>.training-cardio-content>.row-main{width:100%}
+ .training-cardio-entry>.training-cardio-actions{position:absolute;z-index:0;inset:0 0 0 auto;width:150px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;padding:6px;background:var(--panel2)}
+ .training-cardio-actions .btn{flex:1 1 0;min-width:0;min-height:38px;padding:4px 6px;font-size:11px;white-space:nowrap}
+ .training-cardio-entry.swipe-open>.training-cardio-content{transform:translateX(-150px)}
+}

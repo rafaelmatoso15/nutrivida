@@ -23,11 +23,19 @@
    const row=editButton.closest('.row-card'),main=row?.querySelector('.row-main');if(!row||!main||main.querySelector('[data-cardio-gif-open]'))return;
    const activityId=editButton.dataset.id,activity=editButton.dataset.edit==='activities'?records.find(item=>String(item.id)===String(activityId)):names.get(String(main.querySelector('strong')?.textContent||'').trim().toLocaleLowerCase('pt-BR'));
    const url=normalizeUrl(activity?.gifUrl||activity?.driveLink);if(!activity||!url)return;
-   const entry={...activity,mediaType:'cardio',gifUrl:url};mediaById.set(String(entry.id),entry);
-   const button=document.createElement('button');button.type='button';button.className='exercise-gif-trigger cardio-gif-trigger';button.dataset.cardioGifOpen=String(entry.id);button.title='Toque para ver o GIF animado';button.setAttribute('aria-label',`Abrir GIF animado de ${entry.name||'cardio'}`);button.innerHTML='<span aria-hidden="true">▶</span>';
-   const title=main.querySelector('strong');if(title)main.insertBefore(button,title);else main.prepend(button);
+   addPlayButton(main,activity,url);
+  });
+  view.querySelectorAll('.training-cardio-entry [data-cardio-name]').forEach(main=>{
+   if(main.querySelector('[data-cardio-gif-open]'))return;
+   const activity=names.get(String(main.dataset.cardioName||'').trim().toLocaleLowerCase('pt-BR'));
+   const url=normalizeUrl(activity?.gifUrl||activity?.driveLink);if(activity&&url)addPlayButton(main,activity,url);
   });
   const form=modalRoot.querySelector('#cardio-log-form');if(form)installLogPreview(form,records);
+ }
+ function addPlayButton(main,activity,url){
+  const entry={...activity,mediaType:'cardio',gifUrl:url};mediaById.set(String(entry.id),entry);
+  const button=document.createElement('button');button.type='button';button.className='exercise-gif-trigger cardio-gif-trigger';button.dataset.cardioGifOpen=String(entry.id);button.title='Toque para ver o GIF animado';button.setAttribute('aria-label',`Abrir GIF animado de ${entry.name||'cardio'}`);button.innerHTML='<span aria-hidden="true">▶</span>';
+  const title=main.querySelector('strong');if(title)main.insertBefore(button,title);else main.prepend(button);
  }
  function queueSync(force=false){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncVisibleRows(force),50)}
  function installActivityEditor(){
@@ -52,7 +60,7 @@
   const select=form.querySelector('#cardio-log-name');if(!select)return;
   let button=form.querySelector('[data-cardio-log-gif]');
   if(!button){button=document.createElement('button');button.type='button';button.className='exercise-gif-trigger cardio-gif-trigger';button.dataset.cardioLogGif='';button.setAttribute('aria-label','Ver GIF da atividade selecionada');button.title='Ver GIF da atividade selecionada';button.innerHTML='<span aria-hidden="true">▶</span>';select.insertAdjacentElement('afterend',button)}
-  const refresh=()=>{const activity=records.find(item=>item.name===select.value),url=normalizeUrl(activity?.gifUrl||activity?.driveLink);button.hidden=!url;if(!url)return;const entry={...activity,mediaType:'cardio',gifUrl:url};mediaById.set(String(entry.id),entry);button.dataset.cardioGifOpen=String(entry.id)};
+  const refresh=()=>{const key=String(select.value||'').trim().toLocaleLowerCase('pt-BR'),activity=records.find(item=>String(item.name||'').trim().toLocaleLowerCase('pt-BR')===key),url=normalizeUrl(activity?.gifUrl||activity?.driveLink);button.hidden=!url;if(!url){delete button.dataset.cardioGifOpen;return}const entry={...activity,mediaType:'cardio',gifUrl:url};mediaById.set(String(entry.id),entry);button.dataset.cardioGifOpen=String(entry.id)};
   if(!select.dataset.nvCardioGifBound){select.dataset.nvCardioGifBound='true';select.addEventListener('change',refresh)}
   refresh();
  }

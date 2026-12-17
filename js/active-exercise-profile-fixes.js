@@ -100,19 +100,20 @@
  }
  async function editProfile(){
   try{
-   const profiles=await NVDB.all('profile'),p=profiles.find(item=>item.id==='profile')||{id:'profile',sex:'masculino',birth:'',height:170,weight:70,bodyFat:null,trainingMinutes:0,activity:'sedentário',goal:'manter'};
-   const fields=[{key:'sex',label:'Sexo',type:'select',options:['masculino','feminino'].map(value=>({value,label:value})),required:true},{key:'birth',label:'Data de nascimento',type:'date',required:true},{key:'height',label:'Altura (cm)',type:'number',min:1,step:'any',required:true},{key:'weight',label:'Peso atual (kg)',type:'number',min:1,step:'any',required:true},{key:'bodyFat',label:'Percentual de gordura corporal (%) — opcional',type:'number',min:0,max:100,step:'any'},{key:'activity',label:'Nível de atividade',type:'select',options:Object.keys(NV.activity).map(value=>({value,label:value})),required:true},{key:'goal',label:'Objetivo',type:'select',options:['perder','manter','ganhar'].map(value=>({value,label:value})),required:true},{key:'trainingMinutes',label:'Minutos de treino por dia',type:'number',min:0,step:1}];
-   const initial={...p,birth:profileDate(p.birth)};
+   const profiles=await NVDB.all('profile'),p=profiles.find(item=>item.id==='profile')||{id:'profile',sex:'masculino',birth:'',age:null,height:170,weight:70,bodyFat:null,trainingMinutes:0,activity:'sedentário',goal:'manter'};
+   const fields=[{key:'sex',label:'Sexo',type:'select',options:['masculino','feminino'].map(value=>({value,label:value})),required:true},{key:'birth',label:'Data de nascimento',type:'date',required:true},{key:'age',label:'Idade (anos)',type:'number',min:1,max:120,step:1},{key:'height',label:'Altura (cm)',type:'number',min:1,step:'any',required:true},{key:'weight',label:'Peso atual (kg)',type:'number',min:1,step:'any',required:true},{key:'bodyFat',label:'Percentual de gordura corporal (%) — opcional',type:'number',min:0,max:100,step:'any'},{key:'activity',label:'Nível de atividade',type:'select',options:Object.keys(NV.activity).map(value=>({value,label:value})),required:true},{key:'goal',label:'Objetivo',type:'select',options:['perder','manter','ganhar'].map(value=>({value,label:value})),required:true},{key:'trainingMinutes',label:'Minutos de treino por dia',type:'number',min:0,step:1}];
+   const initial={...p,birth:profileDate(p.birth),age:p.age??(NVProfile.age(p)||'')};
    showModal('Editar Perfil',`<form id="active-fix-profile-form"><div class="field-grid">${NV.form(fields,initial)}</div><div class="form-actions"><button type="button" class="btn secondary" data-fix-close>Cancelar</button><button class="btn" type="submit">Salvar perfil</button></div></form>`);
    modalRoot.querySelector('[data-fix-close]').onclick=closeModal;
    $('#active-fix-profile-form').onsubmit=async event=>{
     event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form)),birthDate=new Date(`${values.birth}T12:00:00`),today=new Date(`${NV.today()}T12:00:00`);
-    const height=Number(values.height),weight=Number(values.weight),bodyFat=values.bodyFat===''?null:Number(values.bodyFat),trainingMinutes=values.trainingMinutes===''?0:Number(values.trainingMinutes);
+    const height=Number(values.height),weight=Number(values.weight),age=values.age===''?null:Number(values.age),bodyFat=values.bodyFat===''?null:Number(values.bodyFat),trainingMinutes=values.trainingMinutes===''?0:Number(values.trainingMinutes);
     if(!values.birth||Number.isNaN(+birthDate)||birthDate>=today){NV.toast('Informe uma data de nascimento válida no passado.');return}
+    if(age!==null&&(!Number.isInteger(age)||age<1||age>120)){NV.toast('Informe uma idade inteira entre 1 e 120 anos, ou deixe o campo vazio.');return}
     if(!Number.isFinite(height)||height<=0||!Number.isFinite(weight)||weight<=0){NV.toast('Informe altura e peso válidos, maiores que zero.');return}
     if(bodyFat!==null&&(!Number.isFinite(bodyFat)||bodyFat<0||bodyFat>100)){NV.toast('Informe um percentual de gordura entre 0 e 100, ou deixe o campo vazio.');return}
     if(!Number.isFinite(trainingMinutes)||trainingMinutes<0){NV.toast('Os minutos de treino devem ser iguais ou maiores que zero.');return}
-    const updated={...p,sex:values.sex,birth:values.birth,height,weight,bodyFat,activity:values.activity,goal:values.goal,trainingMinutes,id:'profile'};
+    const updated={...p,sex:values.sex,birth:values.birth,age,height,weight,bodyFat,activity:values.activity,goal:values.goal,trainingMinutes,id:'profile'};
     // O salvamento do perfil não depende de ser possível calcular metas automáticas.
     try{updated.targets=NVProfile.calculateTargets(updated).targets}catch(_){/* Mantém as metas existentes sem bloquear o perfil. */}
     const submit=form.querySelector('[type="submit"]');submit.disabled=true;
