@@ -76,6 +76,117 @@
   field.innerHTML='<label for="active-set-observation">Observação</label><textarea id="active-set-observation" rows="3" maxlength="1000" placeholder="Anotação desta série (opcional)"></textarea>';
   fields.append(field);
   form.dataset.nvObservationField='true';
+  const seriesField=series.closest('.field');
+  seriesField.classList.add('active-set-series-field');
+  series.classList.add('active-set-series-native');
+  const navigation=document.createElement('div');
+  navigation.className='active-set-series-control';
+  navigation.setAttribute('role','group');
+  navigation.setAttribute('aria-label','Navegar entre séries');
+  navigation.innerHTML='<span class="active-set-series-current"></span><div class="active-set-series-buttons"><button type="button" class="active-set-series-prev" aria-label="Série anterior">‹</button><button type="button" class="active-set-series-next" aria-label="Próxima série">›</button></div>';
+  series.insertAdjacentElement('afterend',navigation);
+  const currentSeriesLabel=navigation.querySelector('.active-set-series-current');
+  const addButton=form.querySelector('#active-set-add');
+  const deleteButton=document.createElement('button');
+  deleteButton.type='button';deleteButton.id='active-set-delete';deleteButton.className='btn danger small';deleteButton.textContent='×';deleteButton.setAttribute('aria-label','Excluir série selecionada');
+  if(addButton){const header=addButton.parentElement,actions=document.createElement('div');actions.className='active-set-top-actions';header.insertBefore(actions,addButton);actions.append(addButton,deleteButton)}
+  const syncSeriesNavigation=()=>{
+   const index=series.selectedIndex,option=series.options[index];
+   currentSeriesLabel.textContent=option?option.textContent.replace(/\s*·\s*registrada$/,''):`Série ${index+1}`;
+   navigation.querySelector('.active-set-series-prev').disabled=index<=0;
+   navigation.querySelector('.active-set-series-next').disabled=index>=series.options.length-1;
+   deleteButton.disabled=series.options.length<=1;
+  };
+  const moveSeries=direction=>{
+   const next=Math.max(0,Math.min(series.options.length-1,series.selectedIndex+direction));
+   if(next===series.selectedIndex)return;
+   series.value=series.options[next].value;
+   series.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  navigation.querySelector('.active-set-series-prev').addEventListener('click',()=>moveSeries(-1));
+  navigation.querySelector('.active-set-series-next').addEventListener('click',()=>moveSeries(1));
+  let addSeriesBaseline=null;
+  const observeAddedSeries=new MutationObserver(()=>{
+   if(addSeriesBaseline===null||series.options.length<=addSeriesBaseline)return;
+   addSeriesBaseline=null;
+   series.value=String(series.options.length-1);
+   series.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  observeAddedSeries.observe(series,{childList:true});
+  form.addEventListener('click',event=>{
+   if(event.target.closest('#active-set-add')){
+    addSeriesBaseline=series.options.length;
+    syncSeriesNavigation();
+   }
+  });
+  deleteButton.addEventListener('click',async()=>{
+   const index=Number(series.value)||0,session=readSession();
+   const exercise=session?.exercises?.find(item=>String(item.sessionId)===String(activeSessionId));
+   if(!exercise)return;
+   const currentSets=Array.isArray(exercise.sets)?exercise.sets:[];
+   const planned=Math.max(1,Math.floor(Number(exercise.plannedSets)||currentSets.length||1));
+   if(planned<=1){window.NV?.toast?.('O exercício precisa manter pelo menos uma série.');return}
+   if(index<0||index>=planned)return;
+   const noteInput=form.querySelector('#active-set-observation');
+   if(noteInput&&currentSets[index])currentSets[index].observation=noteInput.value;
+   const prefix=`${activeSessionId}:`;
+   const remembered=[...observations.entries()].filter(([entryKey])=>entryKey.startsWith(prefix));
+   const observationsBefore=new Map(remembered);
+   for(const [entryKey] of remembered)observations.delete(entryKey);
+   for(const [entryKey,value] of remembered){
+    const oldIndex=Number(entryKey.slice(prefix.length));
+    if(oldIndex<index)observations.set(key(activeSessionId,oldIndex),value);
+    else if(oldIndex>index)observations.set(key(activeSessionId,oldIndex-1),value);
+   }
+   currentSets.splice(index,1);
+   exercise.plannedSets=Math.max(1,planned-1);
+   try{
+    deleteButton.disabled=true;
+    await window.NVDB.put('settings',{id:'active-workout',session});
+    const updatedExercise=session.exercises.find(item=>String(item.sessionId)===String(activeSessionId));
+    const updatedPlanned=Math.max(1,Math.floor(Number(updatedExercise?.plannedSets)||updatedExercise?.sets?.length||1));
+    series.replaceChildren(...Array.from({length:updatedPlanned},(_,seriesIndex)=>{
+     const set=updatedExercise?.sets?.[seriesIndex]||{},option=document.createElement('option');
+     option.value=String(seriesIndex);
+     option.textContent=`Série ${seriesIndex+1}${Number(set.reps)>0?' · registrada':''}`;
+     return option;
+    }));
+    series.value=String(Math.min(index,updatedPlanned-1));
+    series.dispatchEvent(new Event('change',{bubbles:true}));
+    syncSeriesNavigation();
+    window.dispatchEvent(new CustomEvent('nv-data-changed',{detail:{store:'settings'}}));
+    window.NV.toast?.('Série excluída.');
+   }catch(error){
+    for(const [entryKey] of [...observations.entries()].filter(([entryKey])=>entryKey.startsWith(prefix)))observations.delete(entryKey);
+    for(const entry of observationsBefore)observations.set(...entry);
+    window.NV.toast?.(error.message||'Não foi possível excluir a série.');
+    syncSeriesNavigation();
+   }finally{
+    deleteButton.disabled=series.options.length<=1;
+   }
+  });
+  const addStepper=(input,step,min,suffix)=>{
+   const field=input.closest('.field'),control=document.createElement('div');
+   field.classList.add('active-set-stepper-field');
+   control.className='active-set-stepper-control';
+   input.replaceWith(control);
+   control.append(input);
+   const buttons=document.createElement('div');
+   buttons.className='active-set-stepper-buttons';
+   buttons.innerHTML=`<button type="button" aria-label="Diminuir ${suffix}" data-step="-1">−</button><button type="button" aria-label="Aumentar ${suffix}" data-step="1">＋</button>`;
+   control.append(buttons);
+   buttons.addEventListener('click',event=>{
+    const button=event.target.closest('[data-step]');
+    if(!button)return;
+    const change=Number(button.dataset.step),value=Number(input.value)||0,next=Math.max(min,value+change*step);
+    input.value=step===0.5?String(Number(next.toFixed(1))):String(Math.round(next));
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+   });
+  };
+  const load=form.querySelector('#active-set-load'),reps=form.querySelector('#active-set-reps');
+  if(load&&!load.closest('.active-set-stepper-control'))addStepper(load,0.5,0,'a carga em meio quilo');
+  if(reps&&!reps.closest('.active-set-stepper-control'))addStepper(reps,1,1,'uma repetição');
   const input=field.querySelector('textarea');
   const loadSaved=async()=>{
    const index=Number(series.value)||0;
@@ -91,7 +202,8 @@
   input.addEventListener('input',()=>{
    if(activeSessionId)observations.set(key(activeSessionId,Number(series.value)||0),input.value);
   });
-  series.addEventListener('change',()=>{loadSaved()});
+  series.addEventListener('change',()=>{syncSeriesNavigation();loadSaved()});
+  syncSeriesNavigation();
   form.addEventListener('submit',()=>{
    if(!activeSessionId)return;
    const index=Number(series.value)||0,value=input.value.trim();

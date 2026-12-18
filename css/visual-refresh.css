@@ -125,6 +125,7 @@ body{letter-spacing:.005em;background:var(--bg);}
   .topbar{height:75px;margin-bottom:17px;border-bottom:0;}
   .topbar h1{font-size:22px;}
   .bottom-nav{background:rgba(255,255,255,.95);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(31,75,48,.07);backdrop-filter:blur(12px);}
+  body:not(.light) .bottom-nav{background:rgba(5,7,6,.97);border-top-color:var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.42);}
   .bottom-nav .nav-link{color:var(--muted);}
   .bottom-nav .nav-link.active{background:transparent;color:var(--accent);}
   .bottom-nav .nav-icon{font-size:22px;}

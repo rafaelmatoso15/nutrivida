@@ -1,0 +1,175 @@
+/* Paleta escura NutriVida: somente cores; layouts e comportamentos permanecem intactos. */
+body:not(.light){
+  color-scheme:dark;
+  --bg:#0b100d;
+  --panel:#141b16;
+  --panel2:#1d2821;
+  --text:#f1f6f2;
+  --muted:#a6b3aa;
+  --line:#2d3b32;
+  --accent:#39dc7d;
+  --accent2:#59eb94;
+  --danger:#ff8585;
+  --yellow:#f0ca62;
+  --shadow:0 16px 40px rgba(0,0,0,.48);
+  background:var(--bg);
+  color:var(--text);
+}
+body:not(.light) .app-shell{background:var(--bg)}
+body:not(.light) .brand-mark{background:linear-gradient(145deg,#48e58a,#22b963);color:#092012}
+body:not(.light) .hero,
+body:not(.light) .plate-summary{
+  background:linear-gradient(135deg,#173526 0%,#1b3023 58%,#20392a 100%);
+  border-color:#315b40;
+  color:var(--text);
+}
+body:not(.light) .hero h2,
+body:not(.light) .hero .big,
+body:not(.light) .plate-summary-head strong{color:#f4fbf6}
+body:not(.light) .hero p,
+body:not(.light) .plate-summary-head small,
+body:not(.light) .plate-summary .plate-meter>div:first-child span,
+body:not(.light) .plate-summary .plate-meter small{color:#bdcfbf}
+body:not(.light) .plate-summary .plate-meter>div:first-child b{color:#f4fbf6}
+body:not(.light) .btn:not(.secondary):not(.danger),
+body:not(.light) .food-flow-check.checked,
+body:not(.light) .food-flow-add-inline.chosen{
+  color:#082012;
+}
+body:not(.light) .food-flow-check.checked{color:#082012}
+body:not(.light) .reminder{background:color-mix(in srgb,var(--yellow) 13%,var(--panel));color:var(--yellow)}
+body:not(.light) .modal-backdrop{background:rgba(0,0,0,.68)}
+body:not(.light) .food-flow-actionbar,
+body:not(.light) .food-flow-footer,
+body:not(.light) #modal-root .modal-backdrop:last-child .modal .form-actions{
+  border-color:var(--line);
+  background:#18211b;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  color:var(--text);
+}
+body:not(.light) .food-flow-actionbar button[data-flow-action="next"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="detail-save"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="ingredient-save"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="save-meal"],
+body:not(.light) .food-flow-actionbar button[type="submit"],
+body:not(.light) .food-flow-footer button,
+body:not(.light) #modal-root .modal-backdrop:last-child .modal .form-actions>.btn:not(.secondary):not(.danger){
+  background:var(--accent);
+  color:#082012;
+}
+body:not(.light) .food-flow-actionbar button:hover,
+body:not(.light) .food-flow-footer button:hover,
+body:not(.light) #modal-root .modal-backdrop:last-child .modal .form-actions>.btn.secondary:hover{background:var(--panel2)}
+body:not(.light) #modal-root .modal-backdrop:last-child .modal .form-actions>.btn.secondary{color:var(--text)}
+body:not(.light) .food-flow-actionbar button[data-flow-action="next"]:hover,
+body:not(.light) .food-flow-actionbar button[data-flow-action="detail-save"]:hover,
+body:not(.light) .food-flow-actionbar button[data-flow-action="ingredient-save"]:hover,
+body:not(.light) .food-flow-actionbar button[data-flow-action="save-meal"]:hover,
+body:not(.light) .food-flow-actionbar button[type="submit"]:hover,
+body:not(.light) .food-flow-footer button:hover{background:var(--accent2);color:#082012}
+
+/* Contraste adicional para elementos que tinham cores claras fixas na versão móvel. */
+@media(max-width:680px){
+  body:not(.light) .home-brand{color:var(--text)}
+  body:not(.light) .home-brand-mark{background:var(--accent);color:#082012}
+  body:not(.light) .settings-toggle{background:var(--panel2);color:var(--accent);border:1px solid var(--line)}
+  body:not(.light) .bottom-nav{background:rgba(11,16,13,.97);border-top-color:var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.44)}
+  body:not(.light) .home-concept-active,
+  body.home-concept-active:not(.light){background:var(--bg);color:var(--text)}
+  body.home-concept-active:not(.light) .home-brand,
+  body:not(.light) .home-brand{color:var(--text)}
+  body.home-concept-active:not(.light) .home-brand-mark{background:var(--accent);color:#082012}
+  body.home-concept-active:not(.light) .settings-toggle{background:var(--panel2);color:var(--accent)}
+  body.home-concept-active:not(.light) .home-greeting h2,
+  body.home-concept-active:not(.light) .home-summary-heading h3,
+  body.home-concept-active:not(.light) .home-concept-section-head h3,
+  body.home-concept-active:not(.light) .home-calorie-ring,
+  body.home-concept-active:not(.light) .home-calories-left,
+  body.home-concept-active:not(.light) .home-concept-macros .home-macro span,
+  body.home-concept-active:not(.light) .home-meal-copy strong,
+  body.home-concept-active:not(.light) .home-meal-kcal,
+  body.home-concept-active:not(.light) .home-food-shortcut,
+  body.home-concept-active:not(.light) .home-shortcut-action,
+  body.home-concept-active:not(.light) .home-shortcut-copy strong,
+  body.home-concept-active:not(.light) .home-water-card .stat{color:var(--text)}
+  body.home-concept-active:not(.light) .home-greeting p,
+  body.home-concept-active:not(.light) .home-goal-control,
+  body.home-concept-active:not(.light) .home-calorie-ring small,
+  body.home-concept-active:not(.light) .home-calories-sub,
+  body.home-concept-active:not(.light) .home-concept-macros .home-macro strong,
+  body.home-concept-active:not(.light) .home-meal-copy small,
+  body.home-concept-active:not(.light) .home-food-shortcut-copy small,
+  body.home-concept-active:not(.light) .home-shortcut-copy small,
+  body.home-concept-active:not(.light) .home-meal-items .home-entry-card .row-main small,
+  body.home-concept-active:not(.light) .home-water-card h2{color:var(--muted)}
+  body.home-concept-active:not(.light) .home-summary-card,
+  body.home-concept-active:not(.light) .home-meal-card,
+  body.home-concept-active:not(.light) .home-water-card,
+  body.home-concept-active:not(.light) .home-empty-meals,
+  body.home-concept-active:not(.light) .home-food-shortcut,
+  body.home-concept-active:not(.light) .home-shortcut-action,
+  body.home-concept-active:not(.light) .home-more-menu{background:var(--panel);border-color:var(--line)}
+  body.home-concept-active:not(.light) .home-concept-macros .home-macro,
+  body.home-concept-active:not(.light) .home-meal-icon,
+  body.home-concept-active:not(.light) .home-food-shortcut-icon,
+  body.home-concept-active:not(.light) .home-shortcut-icon,
+  body.home-concept-active:not(.light) .home-more-menu button:active{background:var(--panel2)}
+  body.home-concept-active:not(.light) .home-more-menu button{color:var(--text)}
+  body.home-concept-active:not(.light) .home-calorie-ring{background:conic-gradient(var(--accent) var(--home-progress,0%),var(--panel2) 0)}
+  body.home-concept-active:not(.light) .home-calorie-ring-inner{background:var(--panel)}
+  body.home-concept-active:not(.light) .home-calories-bar,
+  body.home-concept-active:not(.light) .home-macro .progress,
+  body.home-concept-active:not(.light) .home-concept-macros .home-macro .progress,
+  body.home-concept-active:not(.light) .home-water-card .progress{background:var(--panel2)}
+  body.home-concept-active:not(.light) .home-calories-bar i,
+  body.home-concept-active:not(.light) .home-macro .progress i{background:var(--accent)}
+  body.home-concept-active:not(.light) .home-meal-items,
+  body.home-concept-active:not(.light) .home-meal-items .home-entry-card{border-color:var(--line)}
+  body.home-concept-active:not(.light) .home-meal-items .diary-meal-food-row .plate-food-content strong,
+  body.home-concept-active:not(.light) .diary-meal-food-amount{color:var(--text)}
+  body:not(.light) .home-macro{background:var(--panel2)}
+  body:not(.light) .home-macro .progress{background:var(--line)}
+  body:not(.light) .plate-summary .plate-meter{background:color-mix(in srgb,var(--panel) 66%,#203629)}
+  body:not(.light) .plate-summary .plate-meter .progress{background:#2b4434}
+  body:not(.light) .training-start-button{background:var(--accent)!important;color:#082012!important}
+  body:not(.light) #view .nv-training-tabs{background:var(--panel2)}
+  body:not(.light) #view .nv-training-tab{color:var(--muted)}
+  body:not(.light) #view .nv-training-tab[aria-selected="true"]{background:#26372c;color:#79e6a2;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  body:not(.light) #view .training-date-filter{border-color:var(--line);background:var(--panel);box-shadow:none}
+  body:not(.light) #view .training-date-step{color:var(--accent)}
+}
+
+/* Ajustes das cores fixas em outras telas e modais; nenhuma regra de layout é modificada. */
+body:not(.light) .diary-meal-icon{background:#24372b;color:#b4f0c8}
+body:not(.light) .diary-meal-food-row .plate-food-content strong,
+body:not(.light) .diary-meal-food-amount,
+body:not(.light) .diary-macro-grams-row{color:#dce8df}
+body:not(.light) .plate-calorie-track i{background:#39dc7d}
+body:not(.light) .plate-week-day i{background:#39dc7d}
+body:not(.light) .plate-summary .plate-meter>div:first-child span,
+body:not(.light) .plate-summary .plate-meter small{color:#bdcfbf}
+body:not(.light) .plate-summary .plate-meter>div:first-child b{color:#f4fbf6}
+body:not(.light) .nv-training-tabs,
+body:not(.light) #view .nv-training-tabs{background:var(--panel2)}
+body:not(.light) #view .nv-training-tab{color:var(--muted)}
+body:not(.light) #view .nv-training-tab[aria-selected="true"]{background:#26372c;color:#79e6a2;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+body:not(.light) #view .training-date-filter{border-color:var(--line);background:var(--panel);box-shadow:none}
+body:not(.light) #view .training-date-step{color:var(--accent)}
+body:not(.light) #view .section-head:has([data-action="add-plan"]) [data-action="add-plan"]{background:var(--accent);color:#082012;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+body:not(.light) #view .training-start-button{background:var(--accent)!important;color:#082012!important;box-shadow:0 7px 18px rgba(0,0,0,.24)}
+body:not(.light) .nv-plan-picker-back{background:var(--panel2);color:var(--text);border-color:var(--line)}
+body:not(.light) .nv-plan-picker-add{background:var(--accent);color:#082012}
+body:not(.light) .exercise-picker-result>.plan-exercise-option,
+body:not(.light) .exercise-picker-result>.session-exercise-option{background:var(--panel2);color:var(--text)}
+body:not(.light) .diary-meal-icon{background:#24372b;color:#b4f0c8}
+body:not(.light) .home-brand-mark{background:var(--accent);color:#082012}
+body:not(.light) .settings-toggle{background:var(--panel2);color:var(--accent)}
+body:not(.light) .btn:not(.secondary):not(.danger){color:#082012}
+body:not(.light) .food-flow-actionbar button[data-flow-action="next"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="detail-save"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="ingredient-save"],
+body:not(.light) .food-flow-actionbar button[data-flow-action="save-meal"],
+body:not(.light) .food-flow-actionbar button[type="submit"],
+body:not(.light) .food-flow-footer button{background:var(--accent);color:#082012}
+body:not(.light) #modal-root .modal-backdrop:last-child .modal .form-actions>.btn:not(.secondary):not(.danger){background:var(--accent);color:#082012}
+body:not(.light) .plate-meal-actions .btn[data-meal-organize-save]{color:#082012}

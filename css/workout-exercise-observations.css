@@ -1,0 +1,8 @@
+@media(max-width:680px){
+ .active-exercise-swipe>.swipe-actions{width:304px}
+ .active-exercise-swipe.swipe-open>.training-swipe-content{transform:translateX(-304px)}
+ .active-exercise-swipe .swipe-actions .btn{font-size:10px;padding:4px 3px}
+}
+.nv-exercise-observation-note,.nv-history-set-observation{display:block;color:var(--muted);font-size:12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.nv-history-set-observation{grid-column:1/-1;margin:0 0 4px}
+.nv-exercise-observation-modal textarea{width:100%;min-height:96px;resize:vertical}

@@ -7,6 +7,10 @@
 #modal-root .nv-plan-picker-backdrop{z-index:30;padding:0}
 #modal-root .exercise-gif-modal-backdrop{z-index:40}
 #modal-root .nv-plan-picker-modal{display:flex;flex-direction:column;gap:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:clamp(16px,3vw,30px);padding-bottom:calc(24px + env(safe-area-inset-bottom));border:0;border-radius:0;overflow-y:auto}
+.nv-picker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 14px}
+.nv-picker-heading h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.nv-picker-help{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;margin-top:-2px;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);font-size:24px;font-weight:800;line-height:1;text-decoration:none;box-shadow:0 3px 12px #0002;transition:transform .16s ease,background .16s ease,color .16s ease}
+.nv-picker-help:hover,.nv-picker-help:focus-visible{transform:translateY(-1px);background:var(--accent);color:#fff;outline:3px solid color-mix(in srgb,var(--accent) 26%,transparent);outline-offset:2px}
 .nv-plan-picker-tools{padding:0 0 10px}
 .nv-plan-picker-tools label{display:grid;gap:6px;max-width:520px;color:var(--muted);font-size:13px;font-weight:650}
 .nv-plan-picker-count{margin:4px 0 10px;color:var(--muted);font-size:13px}
