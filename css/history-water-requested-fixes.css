@@ -33,6 +33,7 @@
 }
 
 /* Histórico de treinos: exercícios recolhidos e ações reveladas ao deslizar. */
+.row-card.history-workout-card{background:var(--panel)!important}
 .history-workout-main{flex:1;min-width:0}
 .history-workout-dropdown{min-width:0}
 .history-workout-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
@@ -46,8 +47,8 @@
 .history-workout-actions button[data-edit="workouts"]{white-space:nowrap}
 @media(max-width:680px){
  .history-workout-card{position:relative;overflow:hidden;padding:0!important;touch-action:pan-y}
- .history-workout-card>.history-workout-main{position:relative;z-index:1;width:100%;padding:11px;background:var(--panel);transition:transform .2s ease;will-change:transform}
- .history-workout-card>.history-workout-actions{position:absolute;z-index:0;inset:0 0 0 auto;width:174px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;padding:5px;background:var(--panel2)}
+ .history-workout-card>.history-workout-main{position:relative;z-index:1;width:100%;padding:11px;background:var(--panel)!important;transition:transform .2s ease;will-change:transform}
+ .history-workout-card>.history-workout-actions{position:absolute;z-index:0;inset:0 0 0 auto;width:174px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;padding:5px;background:var(--panel)}
  .history-workout-actions .btn{flex:1 1 0;min-width:0;min-height:38px;padding:4px 6px;font-size:11px;white-space:normal;line-height:1.15}
  .history-workout-card.history-swipe-open>.history-workout-main{transform:translateX(-174px)}
 }
