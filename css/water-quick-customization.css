@@ -1,0 +1,6 @@
+#modal-root .water-quick-edit-modal{width:min(430px,100%);padding:22px}
+#modal-root .water-quick-edit-modal h2{margin:0 0 8px}
+#modal-root .water-quick-edit-modal p{margin:0 0 16px;color:var(--muted);line-height:1.5}
+#modal-root .water-quick-edit-modal input{font-variant-numeric:tabular-nums}
+#modal-root .water-quick-edit-modal .form-actions{margin-top:18px}
+@media(max-width:680px){#modal-root .water-quick-edit-modal{padding:16px}}

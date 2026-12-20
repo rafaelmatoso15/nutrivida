@@ -5,6 +5,13 @@
  let activeSessionId='',pendingSave=null;
  const observations=new Map();
  const key=(sessionId,index)=>`${sessionId}:${index}`;
+ const loadStepId=exerciseId=>`exercise-load-step:${String(exerciseId)}`;
+ const loadStepValue=exerciseId=>{
+  if(!exerciseId)return .5;
+  const record=(window.NVDB.cache?.settings||[]).find(item=>item.id===loadStepId(exerciseId));
+  const value=Number(record?.step);
+  return Number.isFinite(value)&&value>0?value:.5;
+ };
  const readSession=()=>{
   const saved=(window.NVDB.cache?.settings||[]).find(item=>item.id==='active-workout');
   return saved?.session||null;
@@ -87,9 +94,14 @@
   series.insertAdjacentElement('afterend',navigation);
   const currentSeriesLabel=navigation.querySelector('.active-set-series-current');
   const addButton=form.querySelector('#active-set-add');
+  const kgButton=document.createElement('button');
+  kgButton.type='button';kgButton.className='btn secondary small active-set-kg-step';kgButton.textContent='Kg+';kgButton.setAttribute('aria-label','Configurar incremento de carga deste exercício');kgButton.title='Definir quanto os botões de carga aumentam ou diminuem';
   const deleteButton=document.createElement('button');
   deleteButton.type='button';deleteButton.id='active-set-delete';deleteButton.className='btn danger small';deleteButton.textContent='×';deleteButton.setAttribute('aria-label','Excluir série selecionada');
-  if(addButton){const header=addButton.parentElement,actions=document.createElement('div');actions.className='active-set-top-actions';header.insertBefore(actions,addButton);actions.append(addButton,deleteButton)}
+  if(addButton){const header=addButton.parentElement,actions=document.createElement('div');actions.className='active-set-top-actions';header.insertBefore(actions,addButton);actions.append(kgButton,addButton,deleteButton)}
+  const activeExercise=readSession()?.exercises?.find(item=>String(item.sessionId)===String(activeSessionId));
+  const exerciseId=String(activeExercise?.exerciseId??'');
+  let loadStep=loadStepValue(exerciseId);
   const syncSeriesNavigation=()=>{
    const index=series.selectedIndex,option=series.options[index];
    currentSeriesLabel.textContent=option?option.textContent.replace(/\s*·\s*registrada$/,''):`Série ${index+1}`;
@@ -178,15 +190,50 @@
    buttons.addEventListener('click',event=>{
     const button=event.target.closest('[data-step]');
     if(!button)return;
-    const change=Number(button.dataset.step),value=Number(input.value)||0,next=Math.max(min,value+change*step);
-    input.value=step===0.5?String(Number(next.toFixed(1))):String(Math.round(next));
+    const change=Number(button.dataset.step),value=Number(input.value)||0,increment=typeof step==='function'?Number(step()):Number(step),next=Math.max(min,value+change*increment);
+    input.value=String(Number(next.toPrecision(12)));
     input.dispatchEvent(new Event('input',{bubbles:true}));
     input.dispatchEvent(new Event('change',{bubbles:true}));
    });
   };
   const load=form.querySelector('#active-set-load'),reps=form.querySelector('#active-set-reps');
-  if(load&&!load.closest('.active-set-stepper-control'))addStepper(load,0.5,0,'a carga em meio quilo');
+  if(load&&!load.closest('.active-set-stepper-control'))addStepper(load,()=>loadStep,0,'a carga');
   if(reps&&!reps.closest('.active-set-stepper-control'))addStepper(reps,1,1,'uma repetição');
+  const loadButtons=load?.closest('.active-set-stepper-control')?.querySelector('.active-set-stepper-buttons');
+  const formatLoadStep=value=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:6}).format(value);
+  const updateLoadStepLabels=()=>{
+   if(!loadButtons)return;
+   const amount=formatLoadStep(loadStep);
+   loadButtons.querySelector('[data-step="-1"]')?.setAttribute('aria-label',`Diminuir a carga em ${amount} kg`);
+   loadButtons.querySelector('[data-step="1"]')?.setAttribute('aria-label',`Aumentar a carga em ${amount} kg`);
+  };
+  updateLoadStepLabels();
+  kgButton.addEventListener('click',()=>{
+   if(!exerciseId){window.NV?.toast?.('Não foi possível identificar este exercício para salvar o incremento.');return}
+   const backdrop=document.createElement('div');backdrop.className='modal-backdrop active-set-kg-backdrop';
+   const dialog=document.createElement('section');dialog.className='modal active-set-kg-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','active-set-kg-title');
+   dialog.innerHTML='<h2 id="active-set-kg-title">Incremento de carga</h2><p>Este valor define quantos quilos os botões − e + alteram a carga deste exercício. Ele fica salvo na sua conta e será usado em qualquer treino com o mesmo exercício. Exercícios sem ajuste usam 0,5 kg.</p><form class="active-set-kg-form"><div class="field"><label for="active-set-kg-value">Aumento ou redução (kg)</label><input id="active-set-kg-value" name="step" type="number" step="any" inputmode="decimal" required></div><p class="active-set-kg-error" role="alert" hidden></p><div class="form-actions"><button type="button" class="btn secondary" data-kg-cancel>Cancelar</button><button type="submit" class="btn">Salvar</button></div></form>';
+   backdrop.append(dialog);root.append(backdrop);
+   const editorForm=dialog.querySelector('form'),editorInput=dialog.querySelector('input'),errorText=dialog.querySelector('.active-set-kg-error');
+   editorInput.value=String(loadStep);editorInput.focus();editorInput.select();
+   const closeEditor=()=>{backdrop.remove();if(kgButton.isConnected)kgButton.focus({preventScroll:true})};
+   dialog.querySelector('[data-kg-cancel]').addEventListener('click',closeEditor);
+   editorForm.addEventListener('submit',async event=>{
+    event.preventDefault();const next=Number(editorInput.value);
+    if(!Number.isFinite(next)||next<=0){errorText.hidden=false;errorText.textContent='Informe um valor numérico maior que zero.';editorInput.focus();return}
+    if(!window.NVDB?.ready||!window.NVDB.uid){errorText.hidden=false;errorText.textContent='Entre na sua conta para salvar esse valor.';return}
+    const save=editorForm.querySelector('[type="submit"]'),uid=window.NVDB.uid,recordId=loadStepId(exerciseId);save.disabled=true;errorText.hidden=true;
+    try{
+     if(window.NVDB.uid!==uid)throw new Error('A conta mudou. Entre novamente antes de salvar.');
+     const previous=(await window.NVDB.all('settings')).find(item=>item.id===recordId);
+     await window.NVDB.put('settings',{...(previous||{}),id:recordId,exerciseId,step:next,updatedAt:new Date().toISOString()});
+     if(window.NVDB.uid!==uid)throw new Error('A conta mudou durante o salvamento. Entre novamente e repita a alteração.');
+     const saved=(window.NVDB.cache?.settings||[]).find(item=>item.id===recordId);
+     if(Number(saved?.step)!==next)throw new Error('Não foi possível confirmar o salvamento do incremento.');
+     loadStep=next;updateLoadStepLabels();closeEditor();window.NV?.toast?.(`Incremento definido: ${formatLoadStep(next)} kg.`);
+    }catch(error){save.disabled=false;errorText.hidden=false;errorText.textContent=error?.message||'Não foi possível salvar o incremento.'}
+   });
+  });
   const input=field.querySelector('textarea');
   const loadSaved=async()=>{
    const index=Number(series.value)||0;

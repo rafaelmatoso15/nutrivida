@@ -1,0 +1,23 @@
+/* Ações reveladas por deslize para a direita no treino em andamento e no histórico. */
+@media(max-width:680px){
+ #view .active-exercise-swipe>.active-reorder-actions{position:absolute;z-index:0;inset:0 auto 0 0;width:104px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:var(--panel2)}
+ #view .active-reorder-actions button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--accent);color:#fff;font-size:24px;font-weight:800;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.12);touch-action:manipulation}
+ #view .active-reorder-actions button:disabled{opacity:.38;cursor:not-allowed}
+ #view .active-exercise-swipe.active-reorder-open>.training-swipe-content{transform:translateX(104px)}
+ #view .active-exercise-swipe.active-reorder-open>.swipe-actions{visibility:hidden}
+ #view .history-workout-card{position:relative;overflow:hidden;touch-action:pan-y}
+ #view .history-workout-card>.history-workout-main{position:relative;z-index:1;flex:1 1 100%;min-width:0;background:var(--panel);transition:transform .2s ease;will-change:transform}
+ #view .history-workout-card>.history-copy-actions{position:absolute;z-index:0;inset:0 auto 0 0;width:204px;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px;background:var(--panel2)}
+ #view .history-copy-actions button{flex:1 1 0;min-width:0;min-height:48px;padding:6px 5px;border:1px solid color-mix(in srgb,var(--accent) 70%,var(--line));border-radius:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:750;line-height:1.15;white-space:normal;box-shadow:0 3px 10px rgba(0,0,0,.12);touch-action:manipulation}
+ #view .history-workout-card.history-copy-open>.history-workout-main{transform:translateX(204px)}
+ #view .history-workout-card.history-copy-open>.history-workout-actions{display:none}
+}
+@media(min-width:681px){
+ #view .active-reorder-actions,#view .history-copy-actions{display:none!important}
+}
+#view .history-workout-card>.history-workout-main{flex:1;min-width:0}
+@media(min-width:681px){#view .history-workout-card>.history-workout-main{transform:none!important}}
+#modal-root .nv-workout-copy-modal{width:min(520px,100%);padding:20px}
+#modal-root .nv-workout-copy-modal h2{margin:0 0 10px}
+#modal-root .nv-workout-copy-modal .form-actions{margin-top:18px}
+@media(max-width:680px){#modal-root .nv-workout-copy-modal{padding:15px}}
