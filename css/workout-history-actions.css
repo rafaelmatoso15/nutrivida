@@ -1,6 +1,8 @@
 /* Ações reveladas por deslize para a direita no treino em andamento e no histórico. */
 @media(max-width:680px){
  #view .active-exercise-swipe>.active-reorder-actions{position:absolute;z-index:0;inset:0 auto 0 0;width:104px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:var(--panel2)}
+ #view .active-exercise-swipe:not(.active-reorder-open)>.active-reorder-actions,#view .active-exercise-swipe.swipe-open>.active-reorder-actions{display:none!important}
+ #view .active-exercise-swipe.active-reorder-open:not(.swipe-open)>.active-reorder-actions{display:flex}
  #view .active-reorder-actions button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--accent);color:#fff;font-size:24px;font-weight:800;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.12);touch-action:manipulation}
  #view .active-reorder-actions button:disabled{opacity:.38;cursor:not-allowed}
  #view .active-exercise-swipe.active-reorder-open>.training-swipe-content{transform:translateX(104px)}
@@ -21,3 +23,16 @@
 #modal-root .nv-workout-copy-modal h2{margin:0 0 10px}
 #modal-root .nv-workout-copy-modal .form-actions{margin-top:18px}
 @media(max-width:680px){#modal-root .nv-workout-copy-modal{padding:15px}}
+
+/* Ações por deslize do exercício ocupam a largura disponível sem transbordar em celulares estreitos. */
+@media(max-width:680px){
+ #view .active-exercise-swipe{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ #view .active-exercise-swipe>.swipe-actions{inset:0;width:100%;max-width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:clamp(3px,1.4vw,7px);padding:5px clamp(4px,1.5vw,8px);overflow:hidden;box-sizing:border-box}
+ #view .active-exercise-swipe .swipe-actions .btn{width:100%;max-width:100%;min-width:0;min-height:34px;padding:4px 2px;font-size:clamp(10px,2.8vw,11px);line-height:1.12;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+ #view .active-exercise-swipe.swipe-open>.training-swipe-content{transform:translateX(-100%)}
+}
+
+/* Mantém os valores de kcal alinhados e sem quebra de linha no balanço calórico. */
+#modal-root .balance-estimate-values .stat{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:clamp(8px,2vw,14px)}
+#modal-root .balance-estimate-values .stat>span{min-width:0;overflow-wrap:anywhere}
+#modal-root .balance-estimate-values .stat>strong{min-width:max-content;text-align:right;white-space:nowrap;font-size:clamp(12px,3.7vw,15px);font-variant-numeric:tabular-nums}

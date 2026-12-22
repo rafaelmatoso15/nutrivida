@@ -42,9 +42,17 @@
    if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy))return;
    event.preventDefault();event.stopImmediatePropagation();card.dataset.suppressClickUntil=String(Date.now()+700);
    const sessionId=card.querySelector('[data-active-exercise]')?.dataset.activeExercise||'';
-   if(dx<0){if(String(openReorderSessionId)===String(sessionId))closeOpenReorder();closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');card.classList.add('swipe-open');return}
-   if(card.classList.contains('swipe-open')){card.classList.remove('swipe-open');return}
-   closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');setOpenReorder(sessionId);
+   if(dx<0){
+    closeOpenReorder();
+    closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');
+    card.classList.remove('active-reorder-open');
+    card.classList.add('swipe-open');
+    return;
+   }
+   closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');
+   card.classList.remove('swipe-open');
+   if(String(openReorderSessionId)===String(sessionId)&&card.classList.contains('active-reorder-open')){closeOpenReorder();return}
+   setOpenReorder(sessionId);
   },true);
   card.addEventListener('pointercancel',()=>{start=null},true);
  }
@@ -115,8 +123,7 @@
   const sets=Array.isArray(item.sets)?item.sets:[],repValues=sets.map(set=>Math.max(0,Math.floor(Number(set.reps)||0))).filter(Boolean);
   const distinct=[...new Set(repValues)];
   const reps=distinct.length===1?String(distinct[0]):distinct.length>1?`${Math.min(...distinct)}–${Math.max(...distinct)}`:String(item.plannedReps||'8–12');
-  const load=sets.length?sets[sets.length-1].kg:item.targetLoadKg;
-  return {exerciseId:exercise.id,name:exercise.name,sets:Math.max(1,Math.floor(Number(item.plannedSets)||sets.length||3)),reps,loadKg:Number(load)||0,catalog:exercise};
+  return {exerciseId:exercise.id,name:exercise.name,sets:Math.max(1,Math.floor(Number(item.plannedSets)||sets.length||3)),reps,loadKg:'',catalog:exercise};
  }
  function workoutPlanExercises(workout,catalog){
   const source=Array.isArray(workout?.exercises)?workout.exercises:[];
