@@ -43,14 +43,18 @@
    event.preventDefault();event.stopImmediatePropagation();card.dataset.suppressClickUntil=String(Date.now()+700);
    const sessionId=card.querySelector('[data-active-exercise]')?.dataset.activeExercise||'';
    if(dx<0){
+    // Se os controles do lado direito estiverem abertos, este gesto apenas
+    // recolhe-os; um novo gesto para a esquerda abre as ações desse lado.
+    if(card.classList.contains('active-reorder-open')){closeOpenReorder();return}
     closeOpenReorder();
     closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');
-    card.classList.remove('active-reorder-open');
     card.classList.add('swipe-open');
     return;
    }
+   // O primeiro gesto para a direita após abrir as ações da esquerda só
+   // retorna o cartão ao estado neutro.
+   if(card.classList.contains('swipe-open')){card.classList.remove('swipe-open');return}
    closeOtherCards(card,'.active-exercise-swipe.swipe-open','swipe-open');
-   card.classList.remove('swipe-open');
    if(String(openReorderSessionId)===String(sessionId)&&card.classList.contains('active-reorder-open')){closeOpenReorder();return}
    setOpenReorder(sessionId);
   },true);
@@ -109,9 +113,16 @@
     const dx=event.clientX-start.x,dy=event.clientY-start.y;start=null;
     if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy))return;
     event.preventDefault();event.stopImmediatePropagation();card.dataset.suppressClickUntil=String(Date.now()+700);
-    if(dx<0){card.classList.remove('history-copy-open');closeOtherCards(card,'.history-workout-card.history-swipe-open','history-swipe-open');closeOtherCards(card,'.history-workout-card.history-copy-open','history-copy-open');card.classList.add('history-swipe-open');return}
-    if(card.classList.contains('history-copy-open')){card.classList.remove('history-copy-open');return}
-    card.classList.remove('history-swipe-open');closeOtherCards(card,'.history-workout-card.history-copy-open','history-copy-open');card.classList.add('history-copy-open');
+    if(dx<0){
+     // Do painel de copiar/criar, o gesto para a esquerda apenas fecha o painel.
+     if(card.classList.contains('history-copy-open')){card.classList.remove('history-copy-open');return}
+     closeOtherCards(card,'.history-workout-card.history-swipe-open','history-swipe-open');
+     closeOtherCards(card,'.history-workout-card.history-copy-open','history-copy-open');
+     card.classList.add('history-swipe-open');return
+    }
+    // Das ações Ver/Editar e Excluir, o gesto para a direita apenas fecha-as.
+    if(card.classList.contains('history-swipe-open')){card.classList.remove('history-swipe-open');return}
+    closeOtherCards(card,'.history-workout-card.history-copy-open','history-copy-open');card.classList.add('history-copy-open');
    },true);
    card.addEventListener('pointercancel',()=>{start=null},true);
   });

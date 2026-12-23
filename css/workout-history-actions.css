@@ -24,6 +24,43 @@
 #modal-root .nv-workout-copy-modal .form-actions{margin-top:18px}
 @media(max-width:680px){#modal-root .nv-workout-copy-modal{padding:15px}}
 
+/* No histórico, o gesto para a esquerda revela exclusivamente Ver/Editar e Excluir.
+   As ações de copiar/criar ficam ocultas nesse estado para não aparecerem por baixo. */
+@media(max-width:680px){
+ #view .history-workout-card{
+  --history-actions-width:min(174px,58%);
+  --history-copy-width:min(204px,62%);
+  display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden;
+  padding:0!important;touch-action:pan-y
+ }
+ #view .history-workout-card>.history-workout-main{
+  grid-area:1/1;position:relative;z-index:2;width:100%;min-width:0;min-height:100%;
+  padding:11px;background:var(--panel)!important;transform:translateX(0);
+  transition:transform .2s ease;will-change:transform;box-sizing:border-box
+ }
+ #view .history-workout-card>.history-workout-actions{
+  position:absolute;z-index:1;inset:0 0 0 auto;width:var(--history-actions-width);
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;
+  padding:5px;background:var(--panel2);box-sizing:border-box
+ }
+ #view .history-workout-card>.history-workout-actions .btn{
+  flex:1 1 0;min-width:0;min-height:38px;padding:4px 5px;font-size:11px;
+  line-height:1.15;white-space:normal;overflow-wrap:anywhere
+ }
+ #view .history-workout-card>.history-copy-actions{
+  position:absolute;z-index:0;inset:0 auto 0 0;width:var(--history-copy-width);
+  display:flex;align-items:center;justify-content:center;gap:5px;padding:5px;
+  background:var(--panel2);box-sizing:border-box
+ }
+ #view .history-workout-card.history-swipe-open>.history-workout-main{
+  transform:translateX(calc(0px - var(--history-actions-width)))
+ }
+ #view .history-workout-card.history-swipe-open>.history-copy-actions{display:none!important;visibility:hidden!important}
+ #view .history-workout-card.history-swipe-open>.history-workout-actions{display:flex!important;visibility:visible!important}
+ #view .history-workout-card.history-copy-open>.history-workout-main{transform:translateX(var(--history-copy-width))}
+ #view .history-workout-card.history-copy-open>.history-workout-actions{display:none!important;visibility:hidden!important}
+}
+
 /* Ações por deslize do exercício ocupam a largura disponível sem transbordar em celulares estreitos. */
 @media(max-width:680px){
  #view .active-exercise-swipe{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
